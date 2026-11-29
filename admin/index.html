@@ -1,13 +1,105 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0F4D2E" />
-  <title>CMS — Koperasi BMT Al-Muhajirin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F4D2E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Upload Foto — BMT Al-Muhajirin</title>
+<style>
+:root{--green:#0f4d2e;--deep:#082f1d;--gold:#d6ad50;--paper:#f7f9f7;--ink:#17211b;--muted:#66736a;--line:#dde6de}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}
+header{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;padding:24px 0;border-bottom:4px solid var(--gold)}
+h1{font:500 1.8rem/1.2 Georgia,serif;margin:0 0 4px}
+header p{margin:0;color:#e4ece6}
+header a{color:#e9cf8e}
+main{padding:20px 0 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 12px;color:var(--green)}
+label{display:block;font-weight:700;font-size:.85rem}
+input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:inherit}
+input[type=checkbox]{width:auto;margin:0 6px 0 0}
+textarea{font:12px/1.6 ui-monospace,Consolas,monospace;min-height:130px;resize:vertical;white-space:pre;overflow:auto}
+button{border:0;border-radius:9px;background:var(--green);color:#fff;padding:11px 16px;font:700 .88rem Inter,Arial,sans-serif;cursor:pointer}
+button.secondary{background:#fff;color:var(--green);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.drop{display:block;text-align:center;border:2px dashed #a9c0ae;border-radius:12px;padding:30px 14px;cursor:pointer;color:var(--muted)}
+.drop strong{display:block;color:var(--green);font-size:1.05rem}
+.drop.over,.drop:focus-within{background:#eef5ef;border-color:var(--green)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.note{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+.note a{color:var(--green)}
+.status{margin:12px 0 0;font-weight:700}
+.status.bad,.item .bad{color:#a32020}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.item{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.item img{width:54px;height:54px;object-fit:cover;border-radius:7px;background:#e9efe9}
+.item div{min-width:0;flex:1;overflow-wrap:anywhere;font-size:.85rem}
+.item small{display:block;color:var(--muted)}
+.item button{padding:8px 11px}
+progress{width:100%;margin-top:10px;accent-color:var(--green)}
+@media(max-width:620px){.cols{grid-template-columns:1fr}.row button{flex:1}}
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<header><div class="wrap">
+  <h1>Upload Foto</h1>
+  <p>Pilih banyak foto, kompres otomatis, lalu salin semua linknya. · <a href="cms.html">CMS lama</a></p>
+</div></header>
+<main class="wrap">
+  <section>
+    <h2>1. Token GitHub</h2>
+    <label>Token akses<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <div class="row">
+      <label><input id="remember" type="checkbox">Ingat di perangkat ini</label>
+      <button id="forget" class="secondary" type="button">Hapus token</button>
+    </div>
+    <p class="note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Buat token</a>: pilih <b>Only select repositories → bmt-update-</b>, izin <b>Contents: Read and write</b>. Jangan centang “Ingat” di perangkat milik orang lain.</p>
+  </section>
+
+  <section>
+    <h2>2. Pilih foto</h2>
+    <label class="drop" id="drop">
+      <strong>Ketuk untuk memilih foto</strong>atau seret banyak foto ke sini
+      <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif" multiple>
+    </label>
+    <div class="cols">
+      <label>Nama dasar (opsional)<input id="prefix" type="text" placeholder="mis. rapat-anggota-2026"></label>
+      <label>Sisi terpanjang<select id="size"><option value="1200">1200 px (paling ringan)</option><option value="1600" selected>1600 px (disarankan)</option><option value="2048">2048 px (tajam)</option></select></label>
+      <label>Kualitas<select id="quality"><option value="0.7">Hemat</option><option value="0.8" selected>Seimbang</option><option value="0.9">Tinggi</option></select></label>
+    </div>
+    <ul class="list" id="queue"></ul>
+    <div class="row">
+      <button id="upload" type="button" disabled>Upload</button>
+      <button id="clear" class="secondary" type="button" disabled>Kosongkan</button>
+    </div>
+    <progress id="progress" value="0" max="1" hidden></progress>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>3. Salin link</h2>
+    <div class="cols">
+      <label>Foto<select id="scope"><option value="new">Upload terakhir</option><option value="all">Semua foto di repo</option></select></label>
+      <label>Format<select id="format"><option value="url">Link saja</option><option value="claude">Perintah untuk Claude</option><option value="md">Markdown</option><option value="html">HTML &lt;img&gt;</option></select></label>
+      <label>Sumber link<select id="source"><option value="pages">Website (GitHub Pages)</option><option value="raw">File repo (raw)</option></select></label>
+    </div>
+    <label style="margin-top:12px">Hasil<textarea id="output" readonly></textarea></label>
+    <div class="row">
+      <button id="copy" type="button" disabled>Salin Semua Link</button>
+      <button id="reload" class="secondary" type="button">Muat ulang daftar</button>
+    </div>
+    <p class="note">Link website baru aktif sekitar 1–2 menit setelah upload. Link file repo langsung aktif.</p>
+    <ul class="list" id="gallery"></ul>
+  </section>
+</main>
+<script src="uploader.js"></script>
 </body>
 </html>
