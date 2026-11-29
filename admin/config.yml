@@ -1,122 +1,19 @@
-# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 backend:
   name: github
   repo: barrack3030-wq/bmt-update-
   branch: main
 
 locale: id
-media_folder: images/berita
-public_folder: /bmt-update-/images/berita
 
-collections:
-  - name: konten_berita
-    label: Konten Berita
-    icon: newspaper
-    files:
-      - name: berita
-        label: Artikel dan Laporan
-        file: content/berita.json
-        format: json
-        fields:
-          - name: articles
-            label: Artikel dan Edukasi
-            label_singular: Artikel
-            widget: list
-            add_to_top: true
-            summary: "{{title}} — {{category}}"
-            thumbnail: image
-            fields:
-              - name: id
-                label: ID URL
-                widget: string
-                hint: "Gunakan huruf kecil dan tanda hubung. Contoh: cara-mengelola-modal-usaha"
-                pattern:
-                  - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-                  - "Gunakan huruf kecil, angka, dan tanda hubung tanpa spasi."
-              - name: title
-                label: Judul Artikel
-                widget: string
-              - name: category
-                label: Kategori
-                widget: string
-              - name: date
-                label: Tanggal Publikasi
-                widget: string
-                hint: "Contoh: 29 November 2026"
-              - name: image
-                label: Foto Sampul
-                widget: image
-                required: false
-              - name: alt
-                label: Teks Alternatif Foto
-                widget: string
-                required: false
-              - name: excerpt
-                label: Ringkasan Artikel
-                widget: text
-                hint: "Ringkasan singkat untuk kartu artikel di beranda dan halaman berita."
-              - name: body
-                label: Isi Artikel
-                widget: text
-                hint: "Pisahkan setiap paragraf dengan satu baris kosong."
-              - name: notice
-                label: Catatan Editor
-                widget: text
-                required: false
-                hint: "Opsional. Kosongkan jika tidak ada catatan yang perlu ditampilkan."
-              - name: published
-                label: Tampilkan di Website
-                widget: boolean
-                default: true
-                required: false
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 20971520
 
-          - name: reports
-            label: Laporan Kegiatan
-            label_singular: Laporan
-            widget: list
-            add_to_top: true
-            summary: "{{title}} — {{category}}"
-            thumbnail: image
-            fields:
-              - name: id
-                label: ID URL
-                widget: string
-                hint: "Gunakan huruf kecil dan tanda hubung. Contoh: penyaluran-bantuan-modal"
-                pattern:
-                  - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-                  - "Gunakan huruf kecil, angka, dan tanda hubung tanpa spasi."
-              - name: title
-                label: Judul Laporan
-                widget: string
-              - name: category
-                label: Kategori Kegiatan
-                widget: string
-              - name: date
-                label: Tanggal Kegiatan
-                widget: string
-                hint: "Contoh: 29 November 2026"
-              - name: image
-                label: Foto Kegiatan
-                widget: image
-                required: false
-              - name: alt
-                label: Teks Alternatif Foto
-                widget: string
-                required: false
-              - name: excerpt
-                label: Ringkasan Kegiatan
-                widget: text
-              - name: body
-                label: Isi Laporan
-                widget: text
-                hint: "Pisahkan setiap paragraf dengan satu baris kosong."
-              - name: notice
-                label: Catatan Editor
-                widget: text
-                required: false
-                hint: "Opsional. Kosongkan jika tidak ada catatan yang perlu ditampilkan."
-              - name: published
-                label: Tampilkan di Website
-                widget: boolean
-                default: true
-                required: false
+asset_collections:
+  - name: bmt_photos
+    label: Pustaka Foto BMT
+    icon: image
+    media_folder: /images/pustaka-foto
+    public_folder: /bmt-update-/images/pustaka-foto
