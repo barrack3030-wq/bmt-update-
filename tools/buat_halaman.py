@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Membuat satu halaman untuk tiap isi content/berita.json (berita/ dan artikel/).
+"""Membuat satu halaman untuk tiap isi content/berita.json (berita/ dan artikel/),
+lalu menampilkan 3 berita dan 3 artikel terbaru di index.html.
 Jalankan dari mana saja: python3 tools/buat_halaman.py"""
 import html, json, pathlib, re
 
@@ -23,6 +24,44 @@ def rekomendasi(semua, ini):
         links = links or '<p class="recommendation-empty">Belum ada bacaan lainnya.</p>'
         hasil += f'      <section class="recommendation-group"><h2 class="recommendation-heading">{judul}</h2><div class="recommendation-list">{links}</div></section>\n'
     return hasil
+
+def terbaru(semua, jenis, jumlah=3):
+    """Urut menurut "terbit" (YYYY-MM-DD); yang belum bertanggal di belakang."""
+    return sorted((x for x in semua if x['jenis'] == jenis),
+                  key=lambda x: x.get('terbit', ''), reverse=True)[:jumlah]
+
+def keterangan(x):
+    # tanggal hanya ditampilkan bila sudah diisi
+    tanggal = f' &middot; {e(x["date"])}' if x.get('terbit') else ''
+    return e(x['category']) + tanggal
+
+def kartu_berita(i, x):
+    utama = ' program-tile--lead' if i == 0 else ''
+    ringkasan = f'<p>{e(x["ringkasan"])}</p>' if i == 0 and x.get('ringkasan') else ''
+    return (f'          <a class="program-tile{utama}" href="berita/{x["slug"]}.html">\n'
+            f'            <img width="800" height="{900 if i == 0 else 450}" loading="lazy" alt="{e(x["alt"])}" src="{e(x["image"])}" />\n'
+            f'            <div class="program-tile__body"><div class="program-tile__meta">{keterangan(x)}</div>'
+            f'<h3>{e(x.get("judulSingkat") or x["title"])}</h3>{ringkasan}</div>\n'
+            f'          </a>\n')
+
+def kartu_artikel(i, x):
+    return (f'          <a class="home-article" href="artikel/{x["slug"]}.html">\n'
+            f'            <img width="600" height="450" loading="lazy" alt="{e(x["alt"])}" src="{e(x["image"])}" />\n'
+            f'            <div class="home-article__body"><div class="home-article__meta">{keterangan(x)}</div>'
+            f'<h3>{e(x["title"])}</h3></div>\n'
+            f'          </a>\n')
+
+def perbarui_beranda(semua):
+    berkas = ROOT / 'index.html'
+    isi = berkas.read_bytes().decode('utf-8')
+    for nama, jenis, kartu in (('BERITA-TERBARU', 'berita', kartu_berita),
+                               ('ARTIKEL-TERBARU', 'artikel', kartu_artikel)):
+        blok = ''.join(kartu(i, x) for i, x in enumerate(terbaru(semua, jenis)))
+        pola = f'(<!-- {nama}:MULAI -->\\r?\\n).*?(<!-- {nama}:SELESAI -->)'
+        isi, n = re.subn(pola, lambda m: m[1] + blok + m[2], isi, flags=re.S)
+        assert n == 1, f'penanda {nama} tidak ditemukan di index.html'
+    berkas.write_bytes(isi.encode('utf-8'))
+    print('index.html')
 
 def main():
     semua = json.loads((ROOT / 'content/berita.json').read_text(encoding='utf-8'))
@@ -54,6 +93,7 @@ def main():
         tujuan.parent.mkdir(exist_ok=True)
         tujuan.write_text(halaman, encoding='utf-8')
         print(tujuan.relative_to(ROOT))
+    perbarui_beranda(semua)
 
 if __name__ == '__main__':
     main()
