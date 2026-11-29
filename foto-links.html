@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0F4D2E">
+  <title>Link Foto — BMT Al-Muhajirin</title>
+  <style>
+    :root{color-scheme:light;--green:#0f4d2e;--deep:#082f1d;--gold:#d6ad50;--paper:#f7f9f7;--ink:#17211b;--muted:#66736a;--line:#e3eae4}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{background:linear-gradient(135deg,var(--deep),var(--green));color:#fff;padding:38px 0 34px;border-bottom:4px solid var(--gold)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:#e9cf8e;font-weight:700}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:8px 0}
+    .sub{margin:0;color:#e4ece6;max-width:650px}
+    a{color:inherit}
+    .toplink{border:1px solid rgba(255,255,255,.42);padding:10px 15px;border-radius:9px;text-decoration:none;font-size:.87rem}
+    main{padding:30px 0 70px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    .count{color:var(--muted);font-size:.92rem}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    button{border:0;border-radius:9px;background:var(--green);color:#fff;padding:11px 16px;font-weight:700;font-size:.88rem;cursor:pointer}
+    button.secondary{background:#fff;color:var(--green);border:1px solid var(--line)}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 24px rgba(15,77,46,.06);min-width:0}
+    .preview{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9efe9}
+    .body{padding:15px}
+    .name{margin:0 0 10px;font-size:.96rem;line-height:1.35;overflow-wrap:anywhere}
+    .url{display:block;padding:10px;background:#f3f6f3;border:1px solid var(--line);border-radius:8px;color:#435248;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+    .copy{margin-top:10px;width:100%}
+    .empty,.error{padding:34px 20px;background:#fff;border:1px dashed #cbd8ce;border-radius:14px;text-align:center;color:var(--muted)}
+    .empty strong{display:block;color:var(--green);font-size:1.08rem;margin-bottom:6px}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.82rem}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--deep);color:#fff;padding:10px 15px;border-radius:9px;box-shadow:0 8px 28px #0002;transition:.2s;z-index:5}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}.toplink{width:100%;text-align:center}.toolbar{align-items:stretch}.actions{width:100%}.actions button{flex:1}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <div class="eyebrow">BMT Al-Muhajirin</div>
+        <h1>Pustaka Foto</h1>
+        <p class="sub">Daftar foto yang diunggah ke repository website. Salin tautan foto untuk digunakan saat menyusun artikel bersama GPT.</p>
+      </div>
+      <a class="toplink" href="admin/">Buka CMS untuk Upload Foto</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="count" id="count">Memuat daftar foto…</div>
+      <div class="actions">
+        <button class="secondary" id="refresh" type="button">Muat Ulang</button>
+        <button id="copyAll" type="button" disabled>Salin Semua Link</button>
+      </div>
+    </div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="empty" id="empty" hidden>
+      <strong>Belum ada foto di pustaka.</strong>
+      Buka CMS, masuk ke menu <b>Daftar Foto</b>, lalu tambahkan foto pada bagian Kumpulan Foto. Simpan perubahan untuk membuat URL publik.
+    </div>
+    <div class="error" id="error" hidden>Daftar foto belum dapat dimuat. Muat ulang halaman setelah GitHub Pages selesai memperbarui situs.</div>
+  </main>
+
+  <footer><div class="wrap">© 2026 Koperasi BMT Al-Muhajirin · Link foto bersumber dari repository GitHub.</div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Link disalin.</div>
+
+  <script>
+    (function(){
+      'use strict';
+      var SITE_ORIGIN='https://barrack3030-wq.github.io';
+      var PHOTO_BASE='/bmt-update-/images/pustaka-foto/';
+      var grid=document.getElementById('grid');
+      var count=document.getElementById('count');
+      var empty=document.getElementById('empty');
+      var error=document.getElementById('error');
+      var copyAll=document.getElementById('copyAll');
+      var toast=document.getElementById('toast');
+      var links=[];
+
+      function fullUrl(value){
+        var source=typeof value==='string'?value:(value&&value.image)||'';
+        if(!source)return '';
+        if(/^https?:\/\//i.test(source))return source;
+        if(source.charAt(0)==='/')return SITE_ORIGIN+source;
+        return SITE_ORIGIN+PHOTO_BASE+source.replace(/^\.\//,'');
+      }
+      function fileName(url){
+        try{return decodeURIComponent(url.split('/').pop().split('?')[0]).replace(/[-_]+/g,' ');}
+        catch(e){return url.split('/').pop();}
+      }
+      function notify(message){
+        toast.textContent=message;
+        toast.classList.add('show');
+        window.setTimeout(function(){toast.classList.remove('show');},1800);
+      }
+      function copy(text){
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){notify('Link berhasil disalin.');}).catch(function(){fallbackCopy(text);});
+        }else fallbackCopy(text);
+      }
+      function fallbackCopy(text){
+        var field=document.createElement('textarea');
+        field.value=text;field.setAttribute('readonly','');
+        field.style.position='fixed';field.style.opacity='0';
+        document.body.appendChild(field);field.select();
+        try{document.execCommand('copy');notify('Link disalin.');}
+        catch(e){notify('Gagal menyalin. Pilih dan salin tautan secara manual.');}
+        field.remove();
+      }
+      function render(photos){
+        grid.replaceChildren();links=[];
+        photos.forEach(function(photo){
+          var url=fullUrl(photo);
+          if(!url)return;
+          links.push(url);
+          var card=document.createElement('article');card.className='card';
+          var image=document.createElement('img');image.className='preview';image.src=url;image.alt=fileName(url);image.loading='lazy';
+          image.onerror=function(){image.alt='Pratinjau foto tidak tersedia';};
+          var body=document.createElement('div');body.className='body';
+          var title=document.createElement('h2');title.className='name';title.textContent=fileName(url);
+          var code=document.createElement('code');code.className='url';code.textContent=url;
+          var btn=document.createElement('button');btn.className='copy';btn.type='button';btn.textContent='Salin Link Foto';
+          btn.addEventListener('click',function(){copy(url);});
+          body.appendChild(title);body.appendChild(code);body.appendChild(btn);
+          card.appendChild(image);card.appendChild(body);grid.appendChild(card);
+        });
+        count.textContent=links.length+' foto tersedia';
+        empty.hidden=links.length>0;
+        error.hidden=true;
+        copyAll.disabled=links.length===0;
+      }
+      function load(){
+        count.textContent='Memuat daftar foto…';error.hidden=true;empty.hidden=true;
+        fetch('content/pustaka-foto.json?v='+Date.now(),{cache:'no-store'})
+          .then(function(response){if(!response.ok)throw new Error('Fetch failed');return response.json();})
+          .then(function(data){render(Array.isArray(data.photos)?data.photos:[]);})
+          .catch(function(){grid.replaceChildren();count.textContent='Daftar foto gagal dimuat';error.hidden=false;copyAll.disabled=true;});
+      }
+      copyAll.addEventListener('click',function(){if(links.length)copy(links.join('\n'));});
+      document.getElementById('refresh').addEventListener('click',load);
+      load();
+    })();
+  </script>
+</body>
+</html>
