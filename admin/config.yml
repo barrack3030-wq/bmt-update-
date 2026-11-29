@@ -1,7 +1,10 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 backend:
   name: github
   repo: barrack3030-wq/bmt-update-
   branch: main
+  auth_methods:
+    - token
 
 locale: id
 
@@ -10,6 +13,29 @@ media_libraries:
     config:
       slugify_filename: true
       max_file_size: 20971520
+
+collections:
+  - name: photo_library
+    label: Daftar Foto
+    icon: photo_library
+    files:
+      - name: photos
+        label: Foto untuk Artikel GPT
+        file: content/pustaka-foto.json
+        format: json
+        fields:
+          - name: photos
+            label: Kumpulan Foto
+            label_singular: Foto
+            widget: list
+            add_to_top: true
+            summary: "{{image}}"
+            field:
+              name: image
+              label: File Foto
+              widget: image
+              media_folder: /images/pustaka-foto
+              public_folder: /bmt-update-/images/pustaka-foto
 
 asset_collections:
   - name: bmt_photos
