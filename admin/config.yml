@@ -8,6 +8,9 @@ backend:
 
 locale: id
 
+media_folder: /images/pustaka-foto
+public_folder: /bmt-update-/images/pustaka-foto
+
 media_libraries:
   default:
     config:
@@ -34,12 +37,3 @@ collections:
               name: image
               label: File Foto
               widget: image
-              media_folder: /images/pustaka-foto
-              public_folder: /bmt-update-/images/pustaka-foto
-
-asset_collections:
-  - name: bmt_photos
-    label: Pustaka Foto BMT
-    icon: image
-    media_folder: /images/pustaka-foto
-    public_folder: /bmt-update-/images/pustaka-foto
