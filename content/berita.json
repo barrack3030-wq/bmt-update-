@@ -1,0 +1,78 @@
+{
+  "articles": [
+    {
+      "id": "art1",
+      "title": "Memahami Perbedaan Pembiayaan Syariah dan Utang Berbunga",
+      "category": "Edukasi Syariah",
+      "date": "Tanggal publikasi belum diisi",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=88",
+      "alt": "Ilustrasi pembelajaran dan informasi pembiayaan",
+      "excerpt": "Mengenal prinsip jual beli dan bagi hasil yang transparan sejak awal akad agar usaha berjalan lebih tenteram dan terukur.",
+      "body": "Dalam muamalah Islam, transaksi pembiayaan berlandaskan jual beli barang nyata atau kerja sama usaha yang jelas objek serta kesepakatannya.\\n\\nKeuntungan atau nisbah tidak bertambah berlipat karena keterlambatan waktu, sehingga menghadirkan ketenangan batin bagi kedua belah pihak.\\n\\n[ISI naskah artikel lengkap BMT Al Muhajirin]",
+      "notice": "Naskah ini masih berupa materi awal. Lengkapi dengan penjelasan akad dan ketentuan resmi BMT sebelum dipublikasikan sebagai artikel final.",
+      "published": true
+    },
+    {
+      "id": "art2",
+      "title": "Cara Sederhana Memisahkan Kas Keluarga dan Modal Usaha Harian",
+      "category": "Pengelolaan Usaha",
+      "date": "Tanggal publikasi belum diisi",
+      "image": "https://cdn1.katadata.co.id/media/images/thumb/2020/02/14/2020_02_14-14_06_04_0672f3592f621e6ac319e91273d84c88_960x640_thumb.jpg",
+      "alt": "Ilustrasi pengelolaan keuangan usaha",
+      "excerpt": "Langkah sederhana memisahkan pemasukan usaha dan kebutuhan rumah tangga agar perputaran modal lebih mudah dipantau.",
+      "body": "Memisahkan pemasukan toko atau lapak dari belanja rumah tangga membantu pelaku usaha mikro melihat perkembangan modal secara jujur.\\n\\nMenyisihkan sebagian hasil harian ke simpanan syariah menjaga cadangan usaha tetap sehat.\\n\\n[ISI naskah artikel lengkap BMT Al Muhajirin]",
+      "notice": "Naskah artikel lengkap dan tanggal publikasi masih perlu dilengkapi oleh pengelola BMT.",
+      "published": true
+    },
+    {
+      "id": "art3",
+      "title": "Peran Koperasi Syariah Menguatkan Ketahanan Ekonomi Warga",
+      "category": "Komunitas Toili",
+      "date": "Tanggal publikasi belum diisi",
+      "image": "https://cdn.digitaldesa.com/uploads/profil/61.04.04.2006/berita/afaef0e4883db07aa45b52a01b717065.png",
+      "alt": "Ilustrasi kegiatan komunitas",
+      "excerpt": "Bagaimana koperasi syariah dapat mempertemukan kebutuhan permodalan dan semangat usaha masyarakat setempat.",
+      "body": "Koperasi syariah mempertemukan anggota yang menitipkan dana secara aman dengan pelaku usaha lokal yang membutuhkan permodalan adil.\\n\\nPerputaran dana di lingkungan sendiri ikut menjaga daya beli dan kemandirian ekonomi masyarakat di Kabupaten Banggai.\\n\\n[ISI naskah artikel lengkap BMT Al Muhajirin]",
+      "notice": "Naskah artikel lengkap dan tanggal publikasi masih perlu dilengkapi oleh pengelola BMT.",
+      "published": true
+    }
+  ],
+  "reports": [
+    {
+      "id": "lap1",
+      "title": "Pendampingan Usaha Mikro Anggota",
+      "category": "Pemberdayaan",
+      "date": "Tanggal kegiatan belum diisi",
+      "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=88",
+      "alt": "Ilustrasi pertemuan dan pendampingan usaha",
+      "excerpt": "Silaturahmi rutin dan pemantauan kebutuhan permodalan anggota secara kekeluargaan di lapangan.",
+      "body": "Silaturahmi rutin dan pemantauan kebutuhan permodalan anggota secara kekeluargaan di lapangan.",
+      "notice": "Foto pada kartu saat ini merupakan gambar ilustrasi. Tambahkan tanggal, lokasi, dokumentasi asli, dan ringkasan kegiatan yang telah diverifikasi sebelum laporan dipublikasikan.",
+      "published": true
+    },
+    {
+      "id": "lap2",
+      "title": "Penyaluran Amanah ZISWAF & Santunan",
+      "category": "Sosial Umat",
+      "date": "Tanggal kegiatan belum diisi",
+      "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1600&q=88",
+      "alt": "Ilustrasi kegiatan sosial",
+      "excerpt": "Informasi program penyaluran ZISWAF dan santunan oleh BMT Al-Muhajirin.",
+      "body": "Halaman ini disiapkan untuk memuat laporan penyaluran ZISWAF dan santunan oleh BMT Al-Muhajirin.",
+      "notice": "Lengkapi laporan dengan tanggal, lokasi, jenis program, dokumentasi asli, dan informasi penerima yang layak dipublikasikan. Hindari menampilkan data pribadi penerima.",
+      "published": true
+    },
+    {
+      "id": "lap3",
+      "title": "Edukasi Muamalah & Pertemuan Anggota",
+      "category": "Tata Kelola",
+      "date": "Tanggal kegiatan belum diisi",
+      "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=88",
+      "alt": "Ilustrasi pertemuan anggota",
+      "excerpt": "Informasi edukasi muamalah dan pertemuan anggota BMT Al-Muhajirin.",
+      "body": "Halaman ini disiapkan untuk memuat informasi edukasi muamalah dan pertemuan anggota BMT Al-Muhajirin.",
+      "notice": "Lengkapi laporan dengan agenda, tanggal, lokasi, ringkasan hasil pertemuan, serta dokumentasi kegiatan yang benar-benar berlangsung.",
+      "published": true
+    }
+  ]
+}
