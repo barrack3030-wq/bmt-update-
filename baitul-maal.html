@@ -2497,13 +2497,9 @@
 
   </style>
   
+<link rel="stylesheet" href="redesign.css" />
 <style>
 /* Baitul Maal — clean, balanced, responsive layout */
-.page-hero{padding:clamp(64px,8vw,104px) 0 62px;background:linear-gradient(135deg,#f4f8f4 0%,#fff 72%);border-bottom:1px solid rgba(15,77,46,.08)}
-.page-hero .container{max-width:1080px}
-.page-hero .breadcrumb{margin-bottom:24px}
-.page-hero__title{max-width:760px;color:#0F4D2E;font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.02}
-.page-hero__sub{margin-top:18px;max-width:650px;color:#4B5563;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.75}
 .section-pad.blend-to-white{padding-block:76px 88px;background:#fff}
 .donation-intro{max-width:760px;margin:0 auto 44px;text-align:center}
 .donation-intro .kicker{justify-content:center}
@@ -2528,19 +2524,35 @@
 .donation-note{display:grid;grid-template-columns:24px minmax(0,1fr);gap:13px;align-items:start;margin-top:28px;padding:18px 20px;border:1px solid #e6ece6;border-left:3px solid #C6A45B;border-radius:12px;background:#f7f9f7;color:#566159;font-size:.9rem;line-height:1.7}
 .donation-note svg{color:#80601c;margin-top:2px}
 .donation-note strong{color:#0F4D2E}
-.donation-cta{margin-top:54px}
+.donation-cta{margin-top:54px;padding-bottom:0}
 .donation-cta .page-cta__box{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(26px,4vw,42px);border-radius:18px;background:linear-gradient(135deg,#0F4D2E,#0A3820);color:#f3f6f3}
 .donation-cta .page-cta__box>div:first-child{max-width:620px}
 .donation-cta .page-cta__box h2{margin:0 0 12px;color:#fff;font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.15}
 .donation-cta .page-cta__box p{color:rgba(243,246,243,.82);line-height:1.7}
 .donation-cta .page-cta__actions{display:flex;flex-wrap:wrap;gap:10px;flex:0 0 auto}
 .donation-cta .btn{min-width:0}
-.header-meta-strip{display:none!important}
+.donation-cta .btn--secondary{color:#fff;border-color:#C6A45B;background:transparent}
+.donation-cta .btn--secondary:hover,.donation-cta .btn--secondary:focus-visible{color:#0A3820}
 @media(max-width:960px){.donation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.donation-card:last-child{grid-column:1/-1}.donation-cta .page-cta__box{align-items:flex-start;flex-direction:column}.donation-cta .page-cta__actions{width:100%}}
-@media(max-width:640px){.page-hero{padding:48px 0 42px}.page-hero .breadcrumb{margin-bottom:18px}.section-pad.blend-to-white{padding-block:54px 64px}.donation-intro{margin-bottom:30px;text-align:left}.donation-intro .kicker{justify-content:flex-start}.donation-grid{grid-template-columns:1fr;gap:14px}.donation-card:last-child{grid-column:auto}.donation-card{padding:22px}.donation-account{font-size:1.12rem}.donation-note{padding:15px;grid-template-columns:20px minmax(0,1fr)}.donation-cta{margin-top:36px}.donation-cta .page-cta__box{padding:24px 20px}.donation-cta .page-cta__actions{flex-direction:column}.donation-cta .page-cta__actions .btn{width:100%}}
+@media(max-width:640px){.section-pad.blend-to-white{padding-block:54px 64px}.donation-intro{margin-bottom:30px;text-align:left}.donation-intro .kicker{justify-content:flex-start}.donation-grid{grid-template-columns:1fr;gap:14px}.donation-card:last-child{grid-column:auto}.donation-card{padding:22px}.donation-account{font-size:1.12rem}.donation-note{padding:15px;grid-template-columns:20px minmax(0,1fr)}.donation-cta{margin-top:36px}.donation-cta .page-cta__box{padding:24px 20px}.donation-cta .page-cta__actions{flex-direction:column}.donation-cta .page-cta__actions .btn{width:100%}}
 </style>
+<link rel="stylesheet" href="mobile-lite.css" media="(max-width: 768px), (pointer: coarse) and (max-height: 500px)" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- 1. TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar__inner">
+      <div class="top-bar__left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E6C572" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Senin–Jumat: 08.00–12.00 &amp; 13.30–16.00 WITA</span>
+      </div>
+      <div class="top-bar__right">Berjuang Bersama Ummat Keluar Dari Riba</div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER STICKY -->
   <header class="site-header" id="siteHeader">
     <div class="container">
       <div class="header-meta-strip">
