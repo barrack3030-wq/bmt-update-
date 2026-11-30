@@ -2498,38 +2498,46 @@
   </style>
   
 <style>
-/* Baitul Maal page — visual language aligned with the main BMT website */
-.donation-intro{max-width:760px;margin:0 auto 58px;text-align:center}
+/* Baitul Maal — clean, balanced, responsive layout */
+.page-hero{padding:clamp(64px,8vw,104px) 0 62px;background:linear-gradient(135deg,#f4f8f4 0%,#fff 72%);border-bottom:1px solid rgba(15,77,46,.08)}
+.page-hero .container{max-width:1080px}
+.page-hero .breadcrumb{margin-bottom:24px}
+.page-hero__title{max-width:760px;color:#0F4D2E;font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.02}
+.page-hero__sub{margin-top:18px;max-width:650px;color:#4B5563;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.75}
+.section-pad.blend-to-white{padding-block:76px 88px;background:#fff}
+.donation-intro{max-width:760px;margin:0 auto 44px;text-align:center}
 .donation-intro .kicker{justify-content:center}
-.donation-intro h2{margin:0 auto 18px}
-.donation-intro p{margin:0 auto;color:var(--muted)}
-.donation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.donation-card{position:relative;display:flex;flex-direction:column;min-height:100%;padding:30px;border:1px solid var(--line-subtle);border-radius:var(--radius-card);background:#fff;box-shadow:var(--shadow-soft);transition:transform var(--dur-hover) var(--ease-lux),box-shadow var(--dur-hover) var(--ease-lux),border-color var(--dur-hover) var(--ease-lux)}
-.donation-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
-.donation-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
-.donation-card__number{font-size:.6875rem;letter-spacing:.13em;font-weight:700;color:var(--gold-text);text-transform:uppercase}
-.donation-card__icon{width:44px;height:44px;border-radius:14px;background:var(--green-soft);color:var(--emerald);display:grid;place-items:center}
-.donation-card h3{font:700 1.65rem/1.15 var(--font-heading);margin:0 0 22px;color:var(--charcoal)}
-.donation-field{padding:15px 0;border-top:1px solid var(--line-subtle)}
-.donation-field__label{display:block;margin-bottom:5px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.donation-account{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--emerald);font-size:clamp(1.12rem,1.6vw,1.4rem);font-weight:800;letter-spacing:.015em;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.donation-account button{flex:0 0 auto;border:1px solid var(--line-strong);border-radius:9px;background:var(--bg-soft);color:var(--emerald);padding:7px 9px;font-size:.68rem;font-weight:700;cursor:pointer}
-.donation-holder{font-size:1rem;font-weight:700;color:var(--charcoal)}
-.donation-contact{margin-top:auto;padding-top:18px;border-top:1px solid var(--line-subtle)}
-.donation-contact a{color:var(--emerald);font-weight:700}
-.donation-contact__label{display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px}
-.donation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
-.donation-actions .btn{min-width:0}
-.donation-actions .btn--secondary{background:var(--green-soft);border-color:var(--green-soft);color:var(--emerald)}
-.donation-note{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:start;margin-top:34px;padding:22px 25px;border:1px solid var(--line-subtle);border-left:3px solid var(--gold);border-radius:14px;background:var(--bg-soft);color:var(--muted);font-size:.9rem}
-.donation-note svg{color:var(--gold-text);margin-top:2px}
-.donation-note strong{color:var(--emerald)}
-.donation-cta{margin-top:65px}
-.donation-cta .page-cta__box{background:var(--emerald);color:var(--on-dark)}
-.donation-cta .page-cta__box h2{color:#fff}
-.donation-cta .page-cta__box p{color:var(--on-dark-muted)}
-@media(max-width:900px){.donation-grid{grid-template-columns:1fr 1fr}.donation-card:last-child{grid-column:1/-1}}
-@media(max-width:640px){.donation-grid{grid-template-columns:1fr}.donation-card:last-child{grid-column:auto}.donation-card{padding:24px}.donation-intro{margin-bottom:38px}.donation-note{padding:17px}.donation-cta{margin-top:42px}}
+.donation-intro h2{max-width:720px;margin:0 auto 16px;font-size:clamp(1.85rem,3.4vw,2.7rem);line-height:1.15;color:#111827}
+.donation-intro p{max-width:650px;margin:0 auto;color:#59645d;font-size:1rem;line-height:1.75}
+.donation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
+.donation-card{min-width:0;display:flex;flex-direction:column;padding:26px 25px 24px;border:1px solid #e3ebe5;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(15,77,46,.07);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.donation-card:hover{transform:translateY(-3px);border-color:rgba(15,77,46,.25);box-shadow:0 16px 34px rgba(15,77,46,.11)}
+.donation-card__top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.donation-card__number{font-size:.7rem;letter-spacing:.12em;font-weight:800;color:#80601c;text-transform:uppercase}
+.donation-card__icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:#E9F5EB;color:#0F4D2E;display:grid;place-items:center}
+.donation-card h3{margin:0 0 18px;font:700 1.25rem/1.3 'Inter',sans-serif;color:#111827;letter-spacing:-.02em}
+.donation-field{padding:14px 0;border-top:1px solid #edf1ed}
+.donation-field__label,.donation-contact__label{display:block;margin-bottom:6px;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:#68736b;font-weight:700}
+.donation-account{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#0F4D2E;font-size:clamp(1rem,1.25vw,1.2rem);font-weight:800;letter-spacing:0;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.donation-account button{flex:0 0 auto;border:1px solid #dce7de;border-radius:8px;background:#f6f9f6;color:#0F4D2E;padding:7px 10px;font-size:.7rem;font-weight:700;cursor:pointer}
+.donation-holder{font-size:.98rem;font-weight:700;color:#202a23}
+.donation-contact{margin-top:auto;padding-top:18px;border-top:1px solid #edf1ed}
+.donation-contact a:not(.btn){color:#0F4D2E;font-weight:700}
+.donation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.donation-actions .btn{width:100%;min-width:0;min-height:46px;white-space:normal;text-align:center;letter-spacing:.04em}
+.donation-note{display:grid;grid-template-columns:24px minmax(0,1fr);gap:13px;align-items:start;margin-top:28px;padding:18px 20px;border:1px solid #e6ece6;border-left:3px solid #C6A45B;border-radius:12px;background:#f7f9f7;color:#566159;font-size:.9rem;line-height:1.7}
+.donation-note svg{color:#80601c;margin-top:2px}
+.donation-note strong{color:#0F4D2E}
+.donation-cta{margin-top:54px}
+.donation-cta .page-cta__box{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(26px,4vw,42px);border-radius:18px;background:linear-gradient(135deg,#0F4D2E,#0A3820);color:#f3f6f3}
+.donation-cta .page-cta__box>div:first-child{max-width:620px}
+.donation-cta .page-cta__box h2{margin:0 0 12px;color:#fff;font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.15}
+.donation-cta .page-cta__box p{color:rgba(243,246,243,.82);line-height:1.7}
+.donation-cta .page-cta__actions{display:flex;flex-wrap:wrap;gap:10px;flex:0 0 auto}
+.donation-cta .btn{min-width:0}
+.header-meta-strip{display:none!important}
+@media(max-width:960px){.donation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.donation-card:last-child{grid-column:1/-1}.donation-cta .page-cta__box{align-items:flex-start;flex-direction:column}.donation-cta .page-cta__actions{width:100%}}
+@media(max-width:640px){.page-hero{padding:48px 0 42px}.page-hero .breadcrumb{margin-bottom:18px}.section-pad.blend-to-white{padding-block:54px 64px}.donation-intro{margin-bottom:30px;text-align:left}.donation-intro .kicker{justify-content:flex-start}.donation-grid{grid-template-columns:1fr;gap:14px}.donation-card:last-child{grid-column:auto}.donation-card{padding:22px}.donation-account{font-size:1.12rem}.donation-note{padding:15px;grid-template-columns:20px minmax(0,1fr)}.donation-cta{margin-top:36px}.donation-cta .page-cta__box{padding:24px 20px}.donation-cta .page-cta__actions{flex-direction:column}.donation-cta .page-cta__actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -2694,10 +2702,8 @@
         <a href="kontak.html#konsultasi">Hubungi Tim Toili</a>
       </nav>
       <div class="mobile-drawer__meta">
-        <div><strong>Jam Layanan:</strong> [ISI]</div>
-        <div><strong>Telepon:</strong> [ISI]</div>
         <div><strong>Email:</strong> <a href="mailto:bmtmuhajirin99@gmail.com">bmtmuhajirin99@gmail.com</a></div>
-        <div><strong>Kantor Toili:</strong> [ISI]</div>
+        <div><strong>Jam Layanan:</strong> Senin–Jumat, 08.00–12.00 dan 13.30–16.00 WITA</div>
       </div>
     </div>
   </div>
@@ -2743,7 +2749,7 @@
       </div>
       <aside class="donation-note js-reveal-fade">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <div><strong>Perhatian:</strong> Pastikan nomor rekening dan nama penerima sesuai sebelum melakukan transfer. Setelah transfer, kirimkan bukti pembayaran kepada petugas konfirmasi cabang terkait. Jenis bank untuk rekening Toili Barat belum dicantumkan karena belum ada informasi yang diberikan.</div>
+        <div><strong>Sebelum melakukan transfer:</strong> Periksa kembali nomor rekening dan nama penerima sesuai wilayah tujuan. Setelah transfer, kirimkan bukti pembayaran melalui WhatsApp petugas pada kartu rekening terkait agar donasi dapat dikonfirmasi dan dicatat dengan baik.</div>
       </aside>
       <section class="donation-cta page-cta" aria-label="Informasi Baitul Maal">
         <div class="page-cta__box js-reveal-fade">
@@ -2780,7 +2786,6 @@
             <li><a href="index.html">Beranda</a></li>
             <li><a href="tentang.html">Tentang Kami</a></li>
             <li><a href="produk.html">Produk &amp; Layanan</a></li>
-            <li></li>
             <li><a href="kalkulator.html">Kalkulator</a></li>
             <li><a href="tentang.html#pengurus">Pengurus</a></li>
           </ul>
@@ -2801,7 +2806,6 @@
         <div class="footer-col-3 js-stagger-item">
           <h3>Kantor Layanan</h3>
           <p class="footer-contact-note">
-            Telepon: [ISI]<br />
             Email: <a href="mailto:bmtmuhajirin99@gmail.com">bmtmuhajirin99@gmail.com</a><br />
             Jam Layanan: Senin–Jumat, 08.00–12.00 dan 13.30–16.00 WITA
           </p>
