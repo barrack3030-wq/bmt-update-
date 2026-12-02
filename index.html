@@ -2608,6 +2608,13 @@
     .keu-sum__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;max-width:none;margin:0;padding:12px 22px;border-top:1px solid var(--line-subtle);background:var(--bg-soft);color:var(--muted);font-size:.8rem}
     .keu-sum__contoh{color:var(--gold-text);font-weight:600}
     @media(min-width:721px){.keu-sum__bar{display:grid;grid-template-columns:1fr auto 1fr}.keu-sum__bar::before{content:""}.keu-sum__title{text-align:center}.keu-sum__more{justify-self:end}}
+    /* Logo Mitra Keuangan: nama lembaga tampil bila file logo di images/mitra belum ada */
+    .partner-logo{display:grid;place-items:center;min-height:76px;padding:12px 14px;border:1px solid #E7ECE8;border-radius:10px;background:#fff;text-align:center}
+    .partner-logo img{display:block;width:auto;max-width:100%;height:auto;max-height:44px;object-fit:contain}
+    .partner-logo__name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .partner-logo.is-nologo img{display:none}
+    .partner-logo.is-nologo .partner-logo__name{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;color:var(--emerald-ink);font-size:.78rem;font-weight:600;line-height:1.35}
+    .trust-sec .partner-logo-grid>.partner-logo:last-child:nth-child(odd){grid-column:1/-1}
     @media(max-width:620px){.keu-sum__bar{padding:14px 16px}.keu-sum__foot{padding:12px 16px}.keu-sum__table tbody th{position:sticky;left:0;box-shadow:1px 0 0 var(--line-subtle)}}
     @media(prefers-reduced-motion:reduce){.keu-sum__more{transition:none}.keu-sum__more:hover{transform:none}}
   </style>
@@ -3054,14 +3061,15 @@
             <div class="trust-block trust-partners">
               <div class="trust-block__heading">
                 <span class="kicker">Kolaborasi</span>
-                <h3>Mitra Bisnis</h3>
-                <p>Ruang untuk menampilkan logo lembaga dan mitra kolaborasi resmi.</p>
+                <h3>Mitra Keuangan</h3>
+                <p>Lembaga keuangan dan pembiayaan mitra BMT Al Muhajirin.</p>
               </div>
-              <div class="partner-logo-grid" aria-label="Tempat logo mitra bisnis">
-                <div class="partner-logo-placeholder"><span>Logo Mitra 01</span></div>
-                <div class="partner-logo-placeholder"><span>Logo Mitra 02</span></div>
-                <div class="partner-logo-placeholder"><span>Logo Mitra 03</span></div>
-                <div class="partner-logo-placeholder"><span>Logo Mitra 04</span></div>
+              <div class="partner-logo-grid" aria-label="Logo mitra keuangan BMT Al Muhajirin">
+                <div class="partner-logo"><img src="images/mitra/bsi.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Syariah Indonesia (BSI)</span></div>
+                <div class="partner-logo"><img src="images/mitra/bri.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Rakyat Indonesia (BRI)</span></div>
+                <div class="partner-logo"><img src="images/mitra/bni.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Negara Indonesia (BNI)</span></div>
+                <div class="partner-logo"><img src="images/mitra/bprs-khaeran-inti-amanah-banggai.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">BPRS Khaeran Inti Amanah Banggai</span></div>
+                <div class="partner-logo"><img src="images/mitra/lpdb-kumkm.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">LPDB-KUMKM</span></div>
               </div>
             </div>
         </div>
