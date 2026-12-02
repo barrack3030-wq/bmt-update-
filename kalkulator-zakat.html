@@ -2585,6 +2585,12 @@
   <link rel="stylesheet" href="mobile-lite.css" media="(max-width: 768px), (pointer: coarse) and (max-height: 500px)" />
 
   <style>
+    
+    .zakat-field--wide{grid-column:1/-1}
+    .zakat-select{width:100%;min-height:56px;padding:12px 16px;border:1px solid #D7DED9;border-radius:10px;background:#FAFBFA;color:#17231C;font:inherit;font-size:.94rem;font-weight:600}
+    .zakat-select:focus{outline:0;border-color:#0F6B4A;box-shadow:0 0 0 3px rgba(15,107,74,.09)}
+    .zakat-sec [hidden]{display:none!important}
+
     .zakat-sec{background:linear-gradient(180deg,#F7F9F7 0%,#fff 100%)}
     .zakat-shell{max-width:1050px;margin:0 auto;padding:clamp(24px,4vw,52px);border:1px solid rgba(15,77,46,.10);border-radius:20px;background:#fff;box-shadow:0 14px 42px rgba(10,45,28,.07)}
     .zakat-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);gap:28px;align-items:center}
@@ -2876,21 +2882,34 @@
             <section class="zakat-panel" data-zakat-panel="penghasilan" hidden aria-labelledby="incomeTitle">
               <div class="zakat-explainer">
                 <h3 id="incomeTitle">Zakat Penghasilan</h3>
-                <p>Zakat atas gaji, honorarium, upah, jasa, dan penghasilan halal lainnya. Nisab penghasilan BAZNAS tahun 2026 adalah Rp91.681.728 per tahun atau Rp7.640.144 per bulan.</p>
+                <p>Zakat penghasilan tidak otomatis berlaku untuk setiap orang. Penghasilan perlu mencapai nisab. Acuan BAZNAS tahun 2026 adalah Rp7.640.144 per bulan atau Rp91.681.728 per tahun.</p>
               </div>
               <div class="zakat-fields">
-                <div class="zakat-field">
+                <div class="zakat-field zakat-field--wide">
+                  <label for="incomeMethod">Metode perhitungan</label>
+                  <select id="incomeMethod" class="zakat-select">
+                    <option value="monthly" selected>Bulanan — jika penghasilan mencapai nisab bulanan</option>
+                    <option value="annual">Akumulasi setahun — jika penghasilan bulanan tidak tetap / di bawah nisab</option>
+                  </select>
+                  <small>BAZNAS menjelaskan bahwa penghasilan yang belum mencapai nisab dalam satu bulan dapat dikumpulkan selama satu tahun untuk diperiksa terhadap nisab tahunan.</small>
+                </div>
+                <div class="zakat-field" data-income-period="monthly">
                   <label for="incomeSalary">Gaji per bulan</label>
-                  <div class="zakat-input"><span>Rp</span><input id="incomeSalary" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="incomeSalary" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
+                </div>
+                <div class="zakat-field" data-income-period="monthly">
+                  <label for="incomeOther">Penghasilan lain per bulan</label>
+                  <div class="zakat-input"><span>Rp</span><input id="incomeOther" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
+                </div>
+                <div class="zakat-field" data-income-period="annual" hidden>
+                  <label for="incomeAnnualTotal">Total penghasilan selama setahun</label>
+                  <div class="zakat-input"><span>Rp</span><input id="incomeAnnualTotal" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
+                  <small>Jumlahkan penghasilan yang diterima selama 12 bulan.</small>
                 </div>
                 <div class="zakat-field">
-                  <label for="incomeOther">Penghasilan lain-lain per bulan</label>
-                  <div class="zakat-input"><span>Rp</span><input id="incomeOther" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
-                </div>
-                <div class="zakat-field">
-                  <label for="incomeNisabYear">Nisab per tahun (rujukan 2026)</label>
-                  <div class="zakat-input"><span>Rp</span><input id="incomeNisabYear" type="number" min="0" step="1000" value="91681728" inputmode="numeric"></div>
-                  <small>Nilai dapat diperbarui mengikuti ketetapan nisab terbaru.</small>
+                  <label for="incomeNisabYear">Nisab tahunan (BAZNAS 2026)</label>
+                  <div class="zakat-input"><span>Rp</span><input id="incomeNisabYear" type="text" inputmode="numeric" data-number-format="integer" value="91.681.728" autocomplete="off" spellcheck="false"></div>
+                  <small>Nilai nisab dapat diperbarui mengikuti ketetapan terbaru.</small>
                 </div>
                 <div class="zakat-field zakat-field--readonly">
                   <label>Nisab per bulan</label>
@@ -2898,7 +2917,7 @@
                   <small>Seperdua belas dari nisab tahunan.</small>
                 </div>
               </div>
-              <div class="zakat-formula">Rumus simulasi: 2,5% × total penghasilan per bulan, apabila mencapai nisab bulanan.</div>
+              <div class="zakat-formula" id="incomeFormula">Metode bulanan: zakat 2,5% dihitung apabila total penghasilan per bulan mencapai nisab bulanan.</div>
             </section>
 
             <section class="zakat-panel" data-zakat-panel="perusahaan" hidden aria-labelledby="companyTitle">
@@ -2909,15 +2928,15 @@
               <div class="zakat-fields">
                 <div class="zakat-field">
                   <label for="companyAssets">Aktiva lancar</label>
-                  <div class="zakat-input"><span>Rp</span><input id="companyAssets" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="companyAssets" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="companyLiabilities">Kewajiban lancar</label>
-                  <div class="zakat-input"><span>Rp</span><input id="companyLiabilities" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="companyLiabilities" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="companyGoldPrice">Harga emas per gram</label>
-                  <div class="zakat-input"><span>Rp</span><input id="companyGoldPrice" type="number" min="0" step="1000" placeholder="Isi harga emas terkini" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="companyGoldPrice" type="text" inputmode="numeric" data-number-format="integer" placeholder="Isi harga emas terkini" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field zakat-field--readonly">
                   <label>Nisab (85 gram emas)</label>
@@ -2937,23 +2956,23 @@
               <div class="zakat-fields">
                 <div class="zakat-field">
                   <label for="tradeCash">Kas dan setara kas</label>
-                  <div class="zakat-input"><span>Rp</span><input id="tradeCash" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="tradeCash" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="tradeStock">Nilai persediaan barang dagangan</label>
-                  <div class="zakat-input"><span>Rp</span><input id="tradeStock" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="tradeStock" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="tradeReceivable">Piutang lancar yang dapat ditagih</label>
-                  <div class="zakat-input"><span>Rp</span><input id="tradeReceivable" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="tradeReceivable" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="tradeDebt">Utang jangka pendek</label>
-                  <div class="zakat-input"><span>Rp</span><input id="tradeDebt" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="tradeDebt" type="text" inputmode="numeric" data-number-format="integer" value="0" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field">
                   <label for="tradeGoldPrice">Harga emas per gram</label>
-                  <div class="zakat-input"><span>Rp</span><input id="tradeGoldPrice" type="number" min="0" step="1000" placeholder="Isi harga emas terkini" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="tradeGoldPrice" type="text" inputmode="numeric" data-number-format="integer" placeholder="Isi harga emas terkini" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field zakat-field--readonly">
                   <label>Nisab (85 gram emas)</label>
@@ -2972,12 +2991,12 @@
               <div class="zakat-fields">
                 <div class="zakat-field">
                   <label for="goldWeight">Jumlah emas yang dimiliki</label>
-                  <div class="zakat-input"><input id="goldWeight" type="number" min="0" step="0.01" value="0" inputmode="decimal"><span>gram</span></div>
+                  <div class="zakat-input"><input id="goldWeight" type="text" inputmode="decimal" data-number-format="decimal" value="0" autocomplete="off" spellcheck="false"><span>gram</span></div>
                   <small>Total emas yang memenuhi ketentuan zakat.</small>
                 </div>
                 <div class="zakat-field">
                   <label for="goldPrice">Harga emas per gram</label>
-                  <div class="zakat-input"><span>Rp</span><input id="goldPrice" type="number" min="0" step="1000" placeholder="Isi harga emas terkini" inputmode="numeric"></div>
+                  <div class="zakat-input"><span>Rp</span><input id="goldPrice" type="text" inputmode="numeric" data-number-format="integer" placeholder="Isi harga emas terkini" autocomplete="off" spellcheck="false"></div>
                 </div>
                 <div class="zakat-field zakat-field--readonly">
                   <label>Nisab emas</label>
@@ -3900,8 +3919,56 @@
       function number(id) {
         var el = document.getElementById(id);
         if (!el) return 0;
-        var value = Number(el.value);
+        var raw = String(el.value || "").trim();
+        if (el.getAttribute("data-number-format") === "decimal") {
+          raw = raw.replace(/\\./g, "").replace(",", ".");
+        } else {
+          raw = raw.replace(/\\./g, "");
+        }
+        var value = Number(raw);
         return Number.isFinite(value) && value > 0 ? value : 0;
+      }
+      function groupDigits(digits) {
+        return digits.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".");
+      }
+      function formatNumberInput(el) {
+        var raw = el.value;
+        var cursor = typeof el.selectionStart === "number" ? el.selectionStart : raw.length;
+        var before = raw.slice(0, cursor);
+        var digitsBefore = (before.match(/\\d/g) || []).length;
+        var isDecimal = el.getAttribute("data-number-format") === "decimal";
+        var formatted;
+        if (isDecimal) {
+          var accepted = raw.replace(/[^\\d,]/g, "");
+          var comma = accepted.indexOf(",");
+          var whole = comma < 0 ? accepted : accepted.slice(0, comma);
+          var fraction = comma < 0 ? null : accepted.slice(comma + 1).replace(/,/g, "").slice(0, 2);
+          whole = whole.replace(/^0+(?=\\d)/, "");
+          formatted = groupDigits(whole) + (comma < 0 ? "" : "," + fraction);
+        } else {
+          var digits = raw.replace(/\\D/g, "").replace(/^0+(?=\\d)/, "");
+          formatted = groupDigits(digits);
+        }
+        el.value = formatted;
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          if (/\\d/.test(formatted.charAt(pos))) seen++;
+          pos++;
+        }
+        if (isDecimal && before.indexOf(",") >= 0 && formatted.indexOf(",") >= 0 && pos === formatted.indexOf(",")) pos++;
+        try { el.setSelectionRange(pos, pos); } catch (ignore) {}
+      }
+      function setupNumberFormatting() {
+        var inputs = document.querySelectorAll("input[data-number-format]");
+        inputs.forEach(function (el) {
+          formatNumberInput(el);
+          el.addEventListener("input", function () {
+            formatNumberInput(el);
+          });
+          el.addEventListener("blur", function () {
+            formatNumberInput(el);
+          });
+        });
       }
       function checked(id) {
         var el = document.getElementById(id);
@@ -3937,6 +4004,15 @@
         var yearly = number("incomeNisabYear");
         incomeNisabMonth.textContent = rupiah(yearly / 12);
       }
+      function updateIncomeMethod() {
+        var method = document.getElementById("incomeMethod").value;
+        document.querySelectorAll("[data-income-period]").forEach(function (field) {
+          field.hidden = field.getAttribute("data-income-period") !== method;
+        });
+        document.getElementById("incomeFormula").textContent = method === "monthly"
+          ? "Metode bulanan: zakat 2,5% dihitung apabila total penghasilan per bulan mencapai nisab bulanan."
+          : "Metode akumulasi setahun: zakat 2,5% dihitung apabila total penghasilan selama 12 bulan mencapai nisab tahunan.";
+      }
       function updateGoldValue() {
         goldValue.textContent = rupiah(number("goldWeight") * number("goldPrice"));
       }
@@ -3960,22 +4036,43 @@
         var rows = [];
 
         if (type === "penghasilan") {
-          var salary = number("incomeSalary");
-          var other = number("incomeOther");
-          var total = salary + other;
           var thresholdYear = number("incomeNisabYear");
           var thresholdMonth = thresholdYear / 12;
-          due = total >= thresholdMonth && thresholdMonth > 0 ? total * 0.025 : 0;
-          status = due > 0
-            ? "Penghasilan bulanan telah mencapai nisab. Estimasi zakat sebesar 2,5% dari total penghasilan."
-            : "Penghasilan bulanan belum mencapai nisab yang dimasukkan. Belum ada estimasi zakat wajib pada simulasi ini.";
-          rows = [
-            ["Gaji per bulan", rupiah(salary)],
-            ["Penghasilan lain per bulan", rupiah(other)],
-            ["Total penghasilan per bulan", rupiah(total)],
-            ["Nisab per bulan", rupiah(thresholdMonth)],
-            ["Kadar zakat", "2,5%"]
-          ];
+          var method = document.getElementById("incomeMethod").value;
+          if (method === "monthly") {
+            var salary = number("incomeSalary");
+            var other = number("incomeOther");
+            var monthlyTotal = salary + other;
+            due = thresholdMonth > 0 && monthlyTotal >= thresholdMonth ? monthlyTotal * 0.025 : 0;
+            status = thresholdYear <= 0
+              ? "Masukkan nilai nisab tahunan yang berlaku agar perhitungan dapat dilakukan."
+              : due > 0
+                ? "Penghasilan per bulan telah mencapai nisab bulanan. Estimasi zakat sebesar 2,5% dari total penghasilan."
+                : "Penghasilan per bulan belum mencapai nisab " + rupiah(thresholdMonth) + ". Berdasarkan metode bulanan, belum ada kewajiban zakat penghasilan dari simulasi ini. Anda dapat memilih metode akumulasi setahun bila penghasilan tidak tetap.";
+            rows = [
+              ["Metode", "Bulanan"],
+              ["Gaji per bulan", rupiah(salary)],
+              ["Penghasilan lain per bulan", rupiah(other)],
+              ["Total penghasilan per bulan", rupiah(monthlyTotal)],
+              ["Nisab per bulan", rupiah(thresholdMonth)],
+              ["Kadar zakat", "2,5%"]
+            ];
+          } else {
+            var annualTotal = number("incomeAnnualTotal");
+            due = thresholdYear > 0 && annualTotal >= thresholdYear ? annualTotal * 0.025 : 0;
+            status = thresholdYear <= 0
+              ? "Masukkan nilai nisab tahunan yang berlaku agar perhitungan dapat dilakukan."
+              : due > 0
+                ? "Akumulasi penghasilan setahun telah mencapai nisab tahunan. Estimasi zakat sebesar 2,5%."
+                : "Akumulasi penghasilan setahun belum mencapai nisab " + rupiah(thresholdYear) + ". Berdasarkan simulasi ini, belum ada kewajiban zakat penghasilan.";
+            rows = [
+              ["Metode", "Akumulasi setahun"],
+              ["Total penghasilan setahun", rupiah(annualTotal)],
+              ["Nisab tahunan", rupiah(thresholdYear)],
+              ["Nisab rata-rata per bulan", rupiah(thresholdMonth)],
+              ["Kadar zakat", "2,5%"]
+            ];
+          }
         } else if (type === "perusahaan") {
           var assets = number("companyAssets");
           var liabilities = number("companyLiabilities");
@@ -4058,18 +4155,23 @@
       form.addEventListener("reset", function () {
         window.setTimeout(function () {
           result.hidden = true;
+          document.querySelectorAll("input[data-number-format]").forEach(formatNumberInput);
+          updateIncomeMethod();
           updateIncomeNisab();
           updateGoldValue();
           updateNisab("companyGoldPrice","companyNisab");
           updateNisab("tradeGoldPrice","tradeNisab");
         },0);
       });
+      setupNumberFormatting();
+      document.getElementById("incomeMethod").addEventListener("change", updateIncomeMethod);
       incomeNisabYear.addEventListener("input", updateIncomeNisab);
       goldWeight.addEventListener("input", updateGoldValue);
       goldPrice.addEventListener("input", updateGoldValue);
       document.getElementById("companyGoldPrice").addEventListener("input",function(){updateNisab("companyGoldPrice","companyNisab");});
       document.getElementById("tradeGoldPrice").addEventListener("input",function(){updateNisab("tradeGoldPrice","tradeNisab");});
       showPanel();
+      updateIncomeMethod();
       updateIncomeNisab();
       updateGoldValue();
     })();
