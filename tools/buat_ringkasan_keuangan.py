@@ -30,10 +30,11 @@ def ribuan(n):
 
 def format_nilai(n, jenis):
     if n is None:
-        return '&ndash;'
+        return 'Rp <span class="nw">-,-</span>' if jenis == 'rupiah' else '-'
     if isinstance(n, bool) or not isinstance(n, int) or n < 0:
         gagal(f'nilai "{n}" harus bilangan bulat tanpa titik dan tidak negatif.')
-    return f'Rp {ribuan(n)},-' if jenis == 'rupiah' else ribuan(n)
+    # "Rp" boleh turun ke baris sendiri, angkanya tidak pernah terpotong
+    return f'Rp <span class="nw">{ribuan(n)},-</span>' if jenis == 'rupiah' else ribuan(n)
 
 def bangun(data):
     kolom, baris = data['kolom'], data['baris']

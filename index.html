@@ -2598,13 +2598,16 @@
     .keu-sum__more:focus-visible{outline:3px solid var(--gold-on-dark);outline-offset:3px}
     .keu-sum__scroll{overflow-x:auto}
     .keu-sum__scroll:focus-visible{outline:3px solid var(--gold-text);outline-offset:-3px}
-    .keu-sum__table{width:100%;min-width:680px;border-collapse:collapse;font-size:.92rem}
-    .keu-sum__table thead th{padding:13px 14px;background:var(--emerald);color:#fff;font-size:.8rem;font-weight:600;text-align:center;vertical-align:bottom}
+    .keu-sum__table{width:100%;min-width:960px;border-collapse:collapse;font-size:.88rem}
+    .keu-sum__table thead th{padding:13px 10px;background:var(--emerald);color:#fff;font-size:.8rem;font-weight:600;line-height:1.35;text-align:center;vertical-align:bottom}
     .keu-sum__table tbody th{padding:16px 14px;background:var(--bg-soft);color:var(--emerald-ink);font-weight:600;text-align:left}
-    .keu-sum__table td{padding:16px 14px;border-top:1px solid var(--line-subtle);color:var(--charcoal);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .keu-sum__table td{padding:16px 10px;border-top:1px solid var(--line-subtle);color:var(--charcoal);text-align:center;font-variant-numeric:tabular-nums}
+    .keu-sum__table td:nth-of-type(odd){background:#FBF6E8}
     .keu-sum__table td:nth-of-type(even){background:var(--green-soft)}
+    .keu-sum__table .nw{white-space:nowrap}
     .keu-sum__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;max-width:none;margin:0;padding:12px 22px;border-top:1px solid var(--line-subtle);background:var(--bg-soft);color:var(--muted);font-size:.8rem}
     .keu-sum__contoh{color:var(--gold-text);font-weight:600}
+    @media(min-width:721px){.keu-sum__bar{display:grid;grid-template-columns:1fr auto 1fr}.keu-sum__bar::before{content:""}.keu-sum__title{text-align:center}.keu-sum__more{justify-self:end}}
     @media(max-width:620px){.keu-sum__bar{padding:14px 16px}.keu-sum__foot{padding:12px 16px}.keu-sum__table tbody th{position:sticky;left:0;box-shadow:1px 0 0 var(--line-subtle)}}
     @media(prefers-reduced-motion:reduce){.keu-sum__more{transition:none}.keu-sum__more:hover{transform:none}}
   </style>
@@ -2958,9 +2961,10 @@
           </div>
           <div class="keu-sum__scroll" tabindex="0" role="region" aria-label="Tabel ringkasan keuangan, geser ke samping bila terpotong">
             <table class="keu-sum__table">
-              <thead><tr><th scope="col"><span class="sr-only">Lembaga</span></th><th scope="col">Aset</th><th scope="col">Modal</th><th scope="col">Simpanan</th><th scope="col">Pembiayaan</th><th scope="col">Jumlah Anggota</th></tr></thead>
+              <thead><tr><th scope="col"><span class="sr-only">Lembaga</span></th><th scope="col">Aset</th><th scope="col">Modal</th><th scope="col">Simpanan</th><th scope="col">Persediaan</th><th scope="col">Piutang / Investasi Bisnis</th><th scope="col">Akumulasi Penyaluran / Omzet</th><th scope="col">Penyaluran / Omzet</th><th scope="col">Jumlah Anggota</th></tr></thead>
               <tbody>
-            <tr><th scope="row">BMT Al-Muhajirin</th><td>Rp 48.327.415.690,-</td><td>Rp 9.814.206.350,-</td><td>Rp 31.462.870.215,-</td><td>Rp 39.608.125.440,-</td><td>10.250</td></tr>
+            <tr><th scope="row">Unit Simpan Pinjam</th><td>Rp <span class="nw">48.327.415.690,-</span></td><td>Rp <span class="nw">9.814.206.350,-</span></td><td>Rp <span class="nw">31.462.870.215,-</span></td><td>Rp <span class="nw">-,-</span></td><td>Rp <span class="nw">39.608.125.440,-</span></td><td>Rp <span class="nw">187.452.600.000,-</span></td><td>Rp <span class="nw">5.836.200.000,-</span></td><td>10.250</td></tr>
+            <tr><th scope="row">Unit Usaha</th><td>Rp <span class="nw">3.214.870.455,-</span></td><td>Rp <span class="nw">1.405.320.180,-</span></td><td>Rp <span class="nw">-,-</span></td><td>Rp <span class="nw">412.650.300,-</span></td><td>Rp <span class="nw">1.186.540.220,-</span></td><td>Rp <span class="nw">6.482.915.730,-</span></td><td>Rp <span class="nw">318.420.500,-</span></td><td>1.325</td></tr>
               </tbody>
             </table>
           </div>
