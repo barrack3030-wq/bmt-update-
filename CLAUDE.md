@@ -5,3 +5,8 @@
 - `detail-berita.html` hanya mengalihkan link lama; tidak perlu ditambah untuk tulisan baru.
 - Isi `terbit` (YYYY-MM-DD) pada tulisan baru: Beranda otomatis menampilkan 3 berita dan 3 artikel terbaru. Opsional: `judulSingkat`, `ringkasan` untuk kartu.
 - Jangan menyunting isi di antara penanda `...-TERBARU` pada `index.html`.
+
+# Ringkasan Keuangan di Beranda
+- Angka dan tanggalnya ada di `content/ringkasan-keuangan.json` (`posisiPer` = tanggal posisi data, `diperbarui` = tanggal data terakhir diperbarui, format YYYY-MM-DD).
+- Setelah mengubah data, jalankan `python3 tools/buat_ringkasan_keuangan.py`. Jangan menyunting isi di antara penanda `RINGKASAN-KEUANGAN` pada `index.html`.
+- Selama semua angka masih `null`, bagian ini tidak tampil. Jangan mengisi angka yang belum dikonfirmasi pengurus BMT.
