@@ -2615,6 +2615,13 @@
     .partner-logo.is-nologo img{display:none}
     .partner-logo.is-nologo .partner-logo__name{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;color:var(--emerald-ink);font-size:.78rem;font-weight:600;line-height:1.35}
     .trust-sec .partner-logo-grid>.partner-logo:last-child:nth-child(odd){grid-column:1/-1}
+    .trust-sec .partner-list-group{margin-top:24px}
+    .trust-sec .partner-list-heading{margin:0 0 12px;color:var(--emerald-ink);font-family:var(--font-body);font-size:.88rem;font-weight:700;letter-spacing:.035em}
+    .trust-sec .partner-list-group--finance{padding-top:20px;border-top:1px solid var(--line-subtle)}
+    .trust-sec .partner-logo-grid--business,.trust-sec .partner-logo-grid--finance{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .trust-sec .partner-logo{min-height:100px}
+    .trust-sec .partner-logo img{max-height:60px}
+    @media(max-width:620px){.trust-sec .partner-logo-grid--business,.trust-sec .partner-logo-grid--finance{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
     @media(max-width:620px){.keu-sum__bar{padding:14px 16px}.keu-sum__foot{padding:12px 16px}.keu-sum__table tbody th{position:sticky;left:0;box-shadow:1px 0 0 var(--line-subtle)}}
     @media(prefers-reduced-motion:reduce){.keu-sum__more{transition:none}.keu-sum__more:hover{transform:none}}
   </style>
@@ -3060,16 +3067,39 @@
 
             <div class="trust-block trust-partners">
               <div class="trust-block__heading">
-                <span class="kicker">Kolaborasi</span>
-                <h3>Mitra Keuangan</h3>
-                <p>Lembaga keuangan dan pembiayaan mitra BMT Al Muhajirin.</p>
+                <span class="kicker">Jaringan Kolaborasi</span>
+                <h3>Mitra Usaha</h3>
+                <p>BMT Al-Muhajirin menjalin kolaborasi dengan lembaga, koperasi, dan perusahaan untuk mendukung pemberdayaan ekonomi anggota serta masyarakat.</p>
               </div>
-              <div class="partner-logo-grid" aria-label="Logo mitra keuangan BMT Al Muhajirin">
-                <div class="partner-logo"><img src="images/mitra/bsi.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Syariah Indonesia (BSI)</span></div>
-                <div class="partner-logo"><img src="images/mitra/bri.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Rakyat Indonesia (BRI)</span></div>
-                <div class="partner-logo"><img src="images/mitra/bni.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Negara Indonesia (BNI)</span></div>
-                <div class="partner-logo"><img src="images/mitra/bprs-khairan-inti-amanah-banggai.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">BPRS Khairan Inti Amanah Banggai</span></div>
-                <div class="partner-logo"><img src="images/mitra/lpdb-kumkm.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">LPDB-KUMKM</span></div>
+
+              <div class="partner-list-group">
+                <h4 class="partner-list-heading">Mitra Usaha &amp; Kelembagaan</h4>
+                <div class="partner-logo-grid partner-logo-grid--business" aria-label="Mitra usaha dan kelembagaan BMT Al Muhajirin">
+                  <div class="partner-logo"><img src="images/pustaka-foto/pinbuk-indonesia.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">PINBUK Indonesia</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/perhimpunan-bmt-indonesia.png" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Perhimpunan BMT Indonesia</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/induk-koperasi-syari-ah-indonesia.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Induk Koperasi Syari'ah Indonesia</span></div>
+                  <div class="partner-logo is-nologo"><span class="partner-logo__name">Pusat Koperasi Syari'ah Sulawesi Tengah</span></div>
+                  <div class="partner-logo is-nologo"><span class="partner-logo__name">Mitra Dagang Kalimantan Timur – Sulawesi Tengah</span></div>
+                  <div class="partner-logo is-nologo"><span class="partner-logo__name">Koperasi Beras Nasional</span></div>
+                  <div class="partner-logo is-nologo"><span class="partner-logo__name">PT Walian Group Permai Luwuk</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/pt-indocater-indonesia.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">PT Indocater Indonesia</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/sudexo.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">PT Sodexo Sinergi Indonesia</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/pt-laris-manis-utama.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">PT Laris Manis Utama</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/pt-agro-boga-utama.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">PT Agro Boga Utama</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/bwi-badan-wakaf-indonesia.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">BWI (Badan Wakaf Indonesia)</span></div>
+                  <div class="partner-logo"><img src="images/pustaka-foto/baznas-kabupaten-banggai.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">BAZNAS Kabupaten Banggai</span></div>
+                </div>
+              </div>
+
+              <div class="partner-list-group partner-list-group--finance">
+                <h4 class="partner-list-heading">Mitra Keuangan</h4>
+                <div class="partner-logo-grid partner-logo-grid--finance" aria-label="Mitra keuangan BMT Al Muhajirin">
+                  <div class="partner-logo"><img src="images/mitra/bsi.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Syariah Indonesia (BSI)</span></div>
+                  <div class="partner-logo"><img src="images/mitra/bri.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Rakyat Indonesia (BRI)</span></div>
+                  <div class="partner-logo"><img src="images/mitra/bni.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">Bank Negara Indonesia (BNI)</span></div>
+                  <div class="partner-logo"><img src="images/mitra/bprs-khairan-inti-amanah-banggai.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">BPRS Khairan Inti Amanah Banggai</span></div>
+                  <div class="partner-logo"><img src="images/mitra/lpdb-kumkm.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-nologo')" /><span class="partner-logo__name">LPDB-KUMKM</span></div>
+                </div>
               </div>
             </div>
         </div>
