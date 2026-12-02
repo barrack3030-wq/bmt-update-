@@ -3916,43 +3916,64 @@
       var goldPrice = document.getElementById("goldPrice");
       var goldValue = document.getElementById("goldValue");
 
+      function digitsOnly(value) {
+        var out = "";
+        for (var i = 0; i < value.length; i++) {
+          var ch = value.charAt(i);
+          if (ch >= "0" && ch <= "9") out += ch;
+        }
+        return out;
+      }
       function number(id) {
         var el = document.getElementById(id);
         if (!el) return 0;
         var raw = String(el.value || "").trim();
         if (el.getAttribute("data-number-format") === "decimal") {
-          raw = raw.replace(/\\./g, "").replace(",", ".");
+          raw = raw.split(".").join("").replace(",", ".");
         } else {
-          raw = raw.replace(/\\./g, "");
+          raw = raw.split(".").join("");
         }
         var value = Number(raw);
         return Number.isFinite(value) && value > 0 ? value : 0;
       }
       function groupDigits(digits) {
-        return digits.replace(/\\B(?=(\\d{3})+(?!\\d))/g, ".");
+        var out = "";
+        for (var i = 0; i < digits.length; i++) {
+          if (i > 0 && (digits.length - i) % 3 === 0) out += ".";
+          out += digits.charAt(i);
+        }
+        return out;
       }
       function formatNumberInput(el) {
         var raw = el.value;
         var cursor = typeof el.selectionStart === "number" ? el.selectionStart : raw.length;
         var before = raw.slice(0, cursor);
-        var digitsBefore = (before.match(/\\d/g) || []).length;
+        var digitsBefore = digitsOnly(before).length;
         var isDecimal = el.getAttribute("data-number-format") === "decimal";
         var formatted;
         if (isDecimal) {
-          var accepted = raw.replace(/[^\\d,]/g, "");
+          var accepted = "";
+          var hasComma = false;
+          for (var i = 0; i < raw.length; i++) {
+            var ch = raw.charAt(i);
+            if (ch >= "0" && ch <= "9") accepted += ch;
+            else if (ch === "," && !hasComma) { accepted += ch; hasComma = true; }
+          }
           var comma = accepted.indexOf(",");
           var whole = comma < 0 ? accepted : accepted.slice(0, comma);
-          var fraction = comma < 0 ? null : accepted.slice(comma + 1).replace(/,/g, "").slice(0, 2);
-          whole = whole.replace(/^0+(?=\\d)/, "");
+          var fraction = comma < 0 ? null : accepted.slice(comma + 1).slice(0, 2);
+          while (whole.length > 1 && whole.charAt(0) === "0") whole = whole.slice(1);
           formatted = groupDigits(whole) + (comma < 0 ? "" : "," + fraction);
         } else {
-          var digits = raw.replace(/\\D/g, "").replace(/^0+(?=\\d)/, "");
+          var digits = digitsOnly(raw);
+          while (digits.length > 1 && digits.charAt(0) === "0") digits = digits.slice(1);
           formatted = groupDigits(digits);
         }
         el.value = formatted;
         var pos = 0, seen = 0;
         while (pos < formatted.length && seen < digitsBefore) {
-          if (/\\d/.test(formatted.charAt(pos))) seen++;
+          var current = formatted.charAt(pos);
+          if (current >= "0" && current <= "9") seen++;
           pos++;
         }
         if (isDecimal && before.indexOf(",") >= 0 && formatted.indexOf(",") >= 0 && pos === formatted.indexOf(",")) pos++;
@@ -3962,12 +3983,8 @@
         var inputs = document.querySelectorAll("input[data-number-format]");
         inputs.forEach(function (el) {
           formatNumberInput(el);
-          el.addEventListener("input", function () {
-            formatNumberInput(el);
-          });
-          el.addEventListener("blur", function () {
-            formatNumberInput(el);
-          });
+          el.addEventListener("input", function () { formatNumberInput(el); });
+          el.addEventListener("blur", function () { formatNumberInput(el); });
         });
       }
       function checked(id) {
