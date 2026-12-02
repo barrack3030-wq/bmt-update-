@@ -1,7 +1,8 @@
 {
-  "_petunjuk": "Isi angka dalam rupiah tanpa titik (jenis rupiah) atau jumlah biasa (jenis angka). Isi posisiPer (tanggal posisi data) dan diperbarui (tanggal data ini terakhir diperbarui) dengan format YYYY-MM-DD. Lalu jalankan: python3 tools/buat_ringkasan_keuangan.py. Selama semua nilai masih null, bagian ini tidak tampil di Beranda.",
-  "posisiPer": "",
-  "diperbarui": "",
+  "_petunjuk": "Isi angka dalam rupiah tanpa titik (jenis rupiah) atau jumlah biasa (jenis angka). posisiPer = tanggal posisi data, diperbarui = tanggal data ini terakhir diperbarui (format YYYY-MM-DD). Selama contoh bernilai true, Beranda menampilkan penanda 'Data contoh sementara'; ubah jadi false setelah angka asli diisi. Lalu jalankan: python3 tools/buat_ringkasan_keuangan.py. Selama semua nilai masih null, bagian ini tidak tampil di Beranda.",
+  "contoh": true,
+  "posisiPer": "2026-10-31",
+  "diperbarui": "2026-12-02",
   "kolom": [
     { "judul": "Aset", "jenis": "rupiah" },
     { "judul": "Modal", "jenis": "rupiah" },
@@ -10,6 +11,6 @@
     { "judul": "Jumlah Anggota", "jenis": "angka" }
   ],
   "baris": [
-    { "nama": "BMT Al-Muhajirin", "nilai": [null, null, null, null, null] }
+    { "nama": "BMT Al-Muhajirin", "nilai": [48327415690, 9814206350, 31462870215, 39608125440, 10250] }
   ]
 }

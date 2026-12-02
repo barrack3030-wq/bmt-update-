@@ -61,6 +61,8 @@ def bangun(data):
         sel = ''.join(f'<td>{format_nilai(n, k["jenis"])}</td>' for n, k in zip(b['nilai'], kolom))
         isi += f'            <tr><th scope="row">{e(b["nama"])}</th>{sel}</tr>\n'
 
+    contoh = '<span class="keu-sum__contoh">Data contoh sementara</span>' if data.get('contoh') else ''
+
     return f'''<section class="keu-sum" id="ringkasan-keuangan" aria-labelledby="keuSumJudul">
       <div class="container">
         <div class="keu-sum__card">
@@ -75,7 +77,7 @@ def bangun(data):
 {isi}              </tbody>
             </table>
           </div>
-          <p class="keu-sum__foot"><span>Terakhir diperbarui: <time datetime="{d_ubah.isoformat()}">{t_ubah}</time></span></p>
+          <p class="keu-sum__foot"><span>Terakhir diperbarui: <time datetime="{d_ubah.isoformat()}">{t_ubah}</time></span>{contoh}</p>
         </div>
       </div>
     </section>

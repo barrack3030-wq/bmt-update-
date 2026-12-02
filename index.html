@@ -2604,6 +2604,7 @@
     .keu-sum__table td{padding:16px 14px;border-top:1px solid var(--line-subtle);color:var(--charcoal);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
     .keu-sum__table td:nth-of-type(even){background:var(--green-soft)}
     .keu-sum__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;max-width:none;margin:0;padding:12px 22px;border-top:1px solid var(--line-subtle);background:var(--bg-soft);color:var(--muted);font-size:.8rem}
+    .keu-sum__contoh{color:var(--gold-text);font-weight:600}
     @media(max-width:620px){.keu-sum__bar{padding:14px 16px}.keu-sum__foot{padding:12px 16px}.keu-sum__table tbody th{position:sticky;left:0;box-shadow:1px 0 0 var(--line-subtle)}}
     @media(prefers-reduced-motion:reduce){.keu-sum__more{transition:none}.keu-sum__more:hover{transform:none}}
   </style>
@@ -2948,6 +2949,25 @@
     </section>
 
 <!-- RINGKASAN-KEUANGAN:MULAI -->
+<section class="keu-sum" id="ringkasan-keuangan" aria-labelledby="keuSumJudul">
+      <div class="container">
+        <div class="keu-sum__card">
+          <div class="keu-sum__bar">
+            <h2 class="keu-sum__title" id="keuSumJudul"><small>Ringkasan Keuangan</small>Posisi per <time datetime="2026-10-31">31 Oktober 2026</time></h2>
+            <a class="keu-sum__more" href="laporan-keuangan.html"><span>Selengkapnya</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="keu-sum__scroll" tabindex="0" role="region" aria-label="Tabel ringkasan keuangan, geser ke samping bila terpotong">
+            <table class="keu-sum__table">
+              <thead><tr><th scope="col"><span class="sr-only">Lembaga</span></th><th scope="col">Aset</th><th scope="col">Modal</th><th scope="col">Simpanan</th><th scope="col">Pembiayaan</th><th scope="col">Jumlah Anggota</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">BMT Al-Muhajirin</th><td>Rp 48.327.415.690,-</td><td>Rp 9.814.206.350,-</td><td>Rp 31.462.870.215,-</td><td>Rp 39.608.125.440,-</td><td>10.250</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="keu-sum__foot"><span>Terakhir diperbarui: <time datetime="2026-12-02">2 Desember 2026</time></span><span class="keu-sum__contoh">Data contoh sementara</span></p>
+        </div>
+      </div>
+    </section>
 <!-- RINGKASAN-KEUANGAN:SELESAI -->
 
 <section class="section-pad branch-sec" id="jaringan-kantor" aria-labelledby="branch-title">
