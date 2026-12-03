@@ -2638,6 +2638,16 @@
       .zakat-result__top{display:grid}
       .zakat-result__amount{text-align:left}
       .zakat-result__row{font-size:.84rem}
+      .page-hero + .zakat-sec{padding-top:18px!important}
+      main#main-content > .page-hero{padding-top:14px;padding-bottom:16px}
+      .page-hero .page-hero__title{margin-top:8px;margin-bottom:4px}
+      .page-hero .page-hero__sub{display:none}
+      .zakat-head p{display:none}
+      .zakat-head h2{margin-bottom:0}
+      .zakat-field small{font-size:.85rem;color:#5F6B64}
+      .zakat-pay-btn{display:flex;width:100%;min-width:0;box-sizing:border-box;justify-content:center;text-align:center;white-space:normal;padding-left:12px;padding-right:12px}
+      .zakat-check input{width:22px;height:22px;flex:0 0 22px;margin-top:0}
+      body:has(#zakatResult:not([hidden])) .back-to-top{display:none}
     }
   </style>
 </head>
@@ -2888,8 +2898,8 @@
                 <div class="zakat-field zakat-field--wide">
                   <label for="incomeMethod">Metode perhitungan</label>
                   <select id="incomeMethod" class="zakat-select">
-                    <option value="monthly" selected>Bulanan — jika penghasilan mencapai nisab bulanan</option>
-                    <option value="annual">Akumulasi setahun — jika penghasilan bulanan tidak tetap / di bawah nisab</option>
+                    <option value="monthly" selected>Bulanan</option>
+                    <option value="annual">Akumulasi setahun</option>
                   </select>
                   <small>BAZNAS menjelaskan bahwa penghasilan yang belum mencapai nisab dalam satu bulan dapat dikumpulkan selama satu tahun untuk diperiksa terhadap nisab tahunan.</small>
                 </div>
@@ -3952,6 +3962,15 @@
         var isDecimal = el.getAttribute("data-number-format") === "decimal";
         var formatted;
         if (isDecimal) {
+          // Titik dari keyboard HP dianggap koma desimal. Bila sudah ada koma, titik adalah pemisah ribuan.
+          if (raw.indexOf(",") >= 0) {
+            before = before.split(".").join("");
+            raw = raw.split(".").join("");
+          } else {
+            before = before.split(".").join(",");
+            raw = raw.split(".").join(",");
+          }
+          digitsBefore = digitsOnly(before).length;
           var accepted = "";
           var hasComma = false;
           for (var i = 0; i < raw.length; i++) {
@@ -3963,9 +3982,11 @@
           var whole = comma < 0 ? accepted : accepted.slice(0, comma);
           var fraction = comma < 0 ? null : accepted.slice(comma + 1).slice(0, 2);
           while (whole.length > 1 && whole.charAt(0) === "0") whole = whole.slice(1);
-          formatted = groupDigits(whole) + (comma < 0 ? "" : "," + fraction);
+          formatted = whole + (comma < 0 ? "" : "," + fraction);
         } else {
-          var digits = digitsOnly(raw);
+          // Buang sen dari angka yang ditempel, mis. "10.000.000,00" atau "10,000,000.00".
+          var noCents = raw.trim().replace(/,\d{1,2}$/, "").replace(/(,\d{3})\.\d{1,2}$/, "$1");
+          var digits = digitsOnly(noCents);
           while (digits.length > 1 && digits.charAt(0) === "0") digits = digits.slice(1);
           formatted = groupDigits(digits);
         }
@@ -4168,6 +4189,10 @@
       }
 
       typeSelect.addEventListener("change", showPanel);
+      // Sembunyikan hasil lama begitu ada isian yang berubah.
+      function hideResult() { result.hidden = true; }
+      form.addEventListener("input", hideResult);
+      form.addEventListener("change", hideResult);
       calculateBtn.addEventListener("click", calculate);
       form.addEventListener("reset", function () {
         window.setTimeout(function () {
