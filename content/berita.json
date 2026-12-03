@@ -46,15 +46,36 @@
     "jenis": "berita",
     "slug": "edukasi-muamalah-dan-pertemuan-anggota",
     "idLama": "lap3",
-    "category": "Tata Kelola",
-    "date": "Tanggal kegiatan belum diisi",
-    "title": "Edukasi Muamalah & Pertemuan Anggota",
-    "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1600&q=88",
-    "alt": "Ilustrasi pertemuan anggota",
+    "category": "Kegiatan",
+    "date": "3 Desember 2026",
+    "terbit": "2026-12-03",
+    "title": "Rapat Pembahasan Program Kerja Tahun 2027",
+    "judulSingkat": "Rapat Pembahasan Program Kerja 2027",
+    "ringkasan": "Langkah awal menyusun rencana dan strategi kegiatan BMT Al-Muhajirin untuk tahun 2027.",
+    "image": "images/pustaka-foto/whatsapp-image-2026-12-03-at-15-11-18-1.webp",
+    "alt": "Rapat pembahasan program kerja 2027 BMT Al-Muhajirin dengan paparan di layar proyektor",
     "body": [
-      "Halaman ini disiapkan untuk memuat informasi edukasi muamalah dan pertemuan anggota BMT Al-Muhajirin."
+      "📅 Kamis, 3 Desember 2026",
+      "BMT Al-Muhajirin melaksanakan rapat pembahasan program kerja tahun 2027 sebagai langkah awal dalam menyusun rencana dan strategi kegiatan ke depan.",
+      "Rapat ini menjadi momentum untuk menyampaikan gagasan, mengevaluasi program, serta menyelaraskan langkah demi meningkatkan kualitas pelayanan dan pengembangan lembaga.",
+      "Melalui perencanaan yang matang dan kerja sama seluruh tim, diharapkan program kerja tahun 2027 dapat berjalan dengan baik, terarah, dan memberikan manfaat yang lebih luas bagi anggota serta masyarakat.",
+      "Bersama melangkah, berkolaborasi, dan bertumbuh untuk masa depan yang lebih baik.",
+      "🏢 <strong>BMT Al-Muhajirin</strong><br>Bersama Membangun Ekonomi Umat."
     ],
-    "notice": "Lengkapi laporan dengan agenda, tanggal, lokasi, ringkasan hasil pertemuan, serta dokumentasi kegiatan yang benar-benar berlangsung."
+    "gallery": [
+      {
+        "src": "images/pustaka-foto/whatsapp-image-2026-12-03-at-15-11-20.webp",
+        "caption": "Peserta rapat duduk mengelilingi meja pembahasan."
+      },
+      {
+        "src": "images/pustaka-foto/whatsapp-image-2026-12-03-at-15-11-19.webp",
+        "caption": "Peserta menyimak jalannya rapat."
+      },
+      {
+        "src": "images/pustaka-foto/whatsapp-image-2026-12-03-at-15-11-18-2.webp",
+        "caption": "Sebagian peserta saat mengikuti pembahasan."
+      }
+    ]
   },
   {
     "jenis": "artikel",
