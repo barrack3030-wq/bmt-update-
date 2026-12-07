@@ -877,8 +877,15 @@ main#main-content > .page-hero + section { padding-top: clamp(32px, 4vw, 48px); 
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .5);
 }
 .brand-logo--plate .brand-logo__img { height: 50px; }
+/* Logo 29 Tahun Melayani Ummat: di kanan logo BMT, tingginya sama */
+.brand-logo__anniv { display: block; height: 60px; width: auto; max-width: none; margin-left: 14px; }
 @media (max-width: 768px) {
   .brand-logo__img { height: 46px; }
+  .brand-logo__anniv { height: 36px; margin-left: 2px; }
+}
+@media (max-width: 380px) {
+  .brand-logo__img { height: 38px; }
+  .brand-logo__anniv { height: 30px; margin-left: 0; }
 }
 
 

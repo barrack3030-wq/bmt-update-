@@ -53,7 +53,7 @@
     .topbar{height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}
     .wrap{width:min(1120px,calc(100% - 48px));margin:auto}
     .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .logo{display:block;width:190px;height:auto}
+    .brand{display:flex;align-items:center;gap:18px;text-decoration:none}.logo-29{display:block;height:64px;width:auto}.logo{display:block;width:190px;height:auto}
     .nav{display:flex;gap:28px;align-items:center;font-size:.93rem;font-weight:600}
     .nav a{text-decoration:none}
     .nav a:hover{color:var(--gold)}
@@ -111,14 +111,14 @@
     .back:hover{color:var(--gold)}
     .footer{background:var(--deep);color:#dbe5dc;padding:28px 0;font-size:.88rem}
     .footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-    @media(max-width:640px){.topbar{height:70px}.logo{width:155px}.nav{gap:14px;font-size:.82rem}.wrap{width:min(100% - 32px,1120px)}.crumb{padding-top:24px}h1{font-size:2.6rem}.content{font-size:1.02rem;margin-top:28px}.hero-image{aspect-ratio:4/3}.checklist{grid-template-columns:1fr}.actions{margin-top:34px}}
+    @media(max-width:640px){.topbar{height:70px}.logo{width:155px}.logo-29{display:none}.nav{gap:14px;font-size:.82rem}.wrap{width:min(100% - 32px,1120px)}.crumb{padding-top:24px}h1{font-size:2.6rem}.content{font-size:1.02rem;margin-top:28px}.hero-image{aspect-ratio:4/3}.checklist{grid-template-columns:1fr}.actions{margin-top:34px}}
   </style>
   <link rel="stylesheet" href="../mobile-lite.css" media="(max-width: 768px), (pointer: coarse) and (max-height: 500px)" />
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a href="../index.html" aria-label="Beranda BMT Al-Muhajirin"><img class="logo" src="../images/logo-bmt.webp" alt="BMT Al-Muhajirin" /></a>
+      <a href="../index.html" class="brand" aria-label="Beranda BMT Al-Muhajirin"><img class="logo" src="../images/logo-bmt.webp" alt="BMT Al-Muhajirin" /><img class="logo-29" src="../images/logo-29-tahun.webp" alt="29 Tahun Melayani Ummat" width="720" height="249" /></a>
       <nav class="nav" aria-label="Navigasi utama"><a href="../index.html">Beranda</a><a href="../berita.html">Berita</a><a href="../artikel.html">Artikel</a></nav>
     </div>
   </header>
