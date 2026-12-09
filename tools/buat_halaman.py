@@ -5,7 +5,7 @@ Jalankan dari mana saja: python3 tools/buat_halaman.py"""
 import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'https://barrack3030-wq.github.io/bmt-update-/'
+SITE = 'https://bmtalmuhajirin.co.id/'
 JENIS = {'berita': ('Laporan Kegiatan', 'berita.html', 'Berita'),
          'artikel': ('Artikel & Edukasi', 'artikel.html', 'Artikel')}
 
@@ -63,6 +63,27 @@ def perbarui_beranda(semua):
     berkas.write_bytes(isi.encode('utf-8'))
     print('index.html')
 
+def buat_sitemap(semua):
+    """Menulis sitemap.xml: semua halaman di akar, artikel/, dan berita/ yang tidak ber-noindex."""
+    terbit = {f'{x["jenis"]}/{x["slug"]}.html': x['terbit'] for x in semua if x.get('terbit')}
+    baris = []
+    for berkas in sorted(ROOT.glob('*.html')) + sorted(ROOT.glob('artikel/*.html')) + sorted(ROOT.glob('berita/*.html')):
+        isi = berkas.read_text(encoding='utf-8', errors='ignore')
+        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', isi, re.I):
+            continue
+        rel = berkas.relative_to(ROOT).as_posix()
+        url = SITE if rel == 'index.html' else SITE + rel
+        tgl = terbit.get(rel)
+        if not tgl:
+            m = re.search(r'(?:article:published_time" content="|"datePublished": ")(\d{4}-\d{2}-\d{2})', isi)
+            tgl = m[1] if m else None
+        lastmod = f'<lastmod>{tgl}</lastmod>' if tgl else ''
+        baris.append(f'  <url><loc>{url}</loc>{lastmod}</url>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(baris) + '\n</urlset>\n')
+    (ROOT / 'sitemap.xml').write_text(xml, encoding='utf-8')
+    print(f'sitemap.xml ({len(baris)} halaman)')
+
 def main():
     semua = json.loads((ROOT / 'content/berita.json').read_text(encoding='utf-8'))
     template = (ROOT / 'tools/template-detail.html').read_text(encoding='utf-8')
@@ -94,6 +115,7 @@ def main():
         tujuan.write_text(halaman, encoding='utf-8')
         print(tujuan.relative_to(ROOT))
     perbarui_beranda(semua)
+    buat_sitemap(semua)
 
 if __name__ == '__main__':
     main()
