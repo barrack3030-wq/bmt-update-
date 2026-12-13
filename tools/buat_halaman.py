@@ -94,14 +94,16 @@ def main():
         jenis, daftar, nama = JENIS[x['jenis']]
         gambar = x['image']
         # isi "body" boleh memuat HTML sederhana (mis. <strong>)
-        isi = ''.join(f'<p>{p}</p>' for p in x['body'])
+        # judul bagian (<h2>/<h3>) tidak dibungkus <p>
+        isi = ''.join(p if p.startswith(('<h2>', '<h3>')) else f'<p>{p}</p>' for p in x['body'])
         isi += ''.join(f'<figure><img src="{e(relatif(g["src"]))}" alt="{e(g["caption"])}" loading="lazy"><figcaption>{e(g["caption"])}</figcaption></figure>'
                        for g in x.get('gallery', []))
         ringkas = html.unescape(re.sub(r'<[^>]+>', '', x['body'][0]))
         if len(ringkas) > 160:
             ringkas = ringkas[:157].rsplit(' ', 1)[0] + '…'
         nilai = {
-            'judul': e(x['title']), 'ringkas': e(ringkas), 'url': f'{SITE}{x["jenis"]}/{x["slug"]}.html',
+            'judul': e(x['title']), 'ringkas': e(x.get('metaDescription') or ringkas),
+            'judul_seo': e(x.get('seoTitle') or f'{x["title"]} — BMT Al-Muhajirin'), 'url': f'{SITE}{x["jenis"]}/{x["slug"]}.html',
             'og_image': e(gambar if gambar.startswith('http') else SITE + gambar),
             'jenis': e(jenis), 'daftar': daftar, 'nama_daftar': nama,
             'kategori': e(x['category']), 'tanggal': e(x['date']),
