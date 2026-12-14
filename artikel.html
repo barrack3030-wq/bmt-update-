@@ -2521,6 +2521,26 @@
   </style>
   <link rel="stylesheet" href="redesign.css" />
   <style>
+    /* Panel artikel terbaru + daftar "Lihat Artikel Lainnya" */
+    #artikel .articles-panel { background: var(--green-soft); border-radius: 24px; padding: clamp(14px, 2.6vw, 32px); }
+    #artikel .articles-panel .grid-12 { align-items: start; row-gap: 20px; }
+    #artikel .articles-stack { gap: 14px; }
+    #artikel .article-item { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 14px; }
+    #artikel .article-item h3 { font-size: 1.1rem; line-height: 1.32; }
+    #artikel .article-item .article-meta { margin-bottom: 6px; }
+    #artikel .article-item p { margin: 6px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+    #artikel .articles-more { margin-top: 28px; text-align: center; }
+    #artikel .articles-more summary { display: inline-flex; list-style: none; cursor: pointer; }
+    #artikel .articles-more summary::-webkit-details-marker { display: none; }
+    #artikel .articles-more:not([open]) .articles-more__close, #artikel .articles-more[open] .articles-more__open { display: none; }
+    #artikel .articles-more__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; text-align: left; }
+    @media (max-width: 900px) { #artikel .articles-more__grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) {
+      #artikel .article-item { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px; }
+      #artikel .article-item h3 { font-size: 1rem; }
+      #artikel .article-item p, #artikel .article-item .card-corner-arrow { display: none; }
+      #artikel .article-item .article-meta__text { flex-wrap: wrap; gap: 0 6px; font-size: 0.75rem; }
+    }
     .article-page-link, .program-tile-link { display:block; color:inherit; text-decoration:none; cursor:pointer; }
     .article-page-link:focus-visible, .program-tile-link:focus-visible { outline:3px solid var(--gold-text); outline-offset:5px; }
     .program-tile-link .program-tile__body { pointer-events:none; }
@@ -2744,7 +2764,9 @@
         </div>
 
         
-        <div class="grid-12">
+        <!-- Terbaru: 1 kartu utama + 3 kartu samping. Artikel lama masuk ke daftar "Lihat Artikel Lainnya". -->
+        <div class="articles-panel">
+          <div class="grid-12">
           <a class="article-lead js-reveal-left article-page-link" href="artikel/modal-usaha-pertanian-banggai.html" aria-label="Baca artikel Modal Usaha Pertanian di Banggai: Kapan Petani Perlu Tambahan Modal?">
             <div class="article-lead__img-wrap js-clip-reveal">
               <img width="580" height="380" loading="lazy" alt="Ilustrasi petani di hamparan sawah berlatar perbukitan menggambarkan modal usaha pertanian di Banggai" src="images/pustaka-foto/modal-usaha-pertanian-banggai.webp" />
@@ -2760,42 +2782,49 @@
           <div class="articles-stack">
             <a class="article-item js-reveal-right article-page-link" href="artikel/sama-sama-dapat-dana-beda-prinsip-pembiayaan-syariah-dan-pinjaman-berbunga.html" aria-label="Baca artikel Sama-Sama Dapat Dana, Tapi Beda Prinsip! Kenali Pembiayaan Syariah dan Pinjaman Berbunga">
               <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Ilustrasi pemuda membandingkan pembiayaan syariah dan pinjaman berbunga" src="images/pustaka-foto/pembiayaan-syariah-vs-pinjaman-berbunga.webp" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-11">11 Desember 2026</time><span aria-hidden="true">·</span><span>Edukasi Syariah</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Sama-Sama Dapat Dana, Tapi Beda Prinsip! Kenali Pembiayaan Syariah dan Pinjaman Berbunga</h3></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-11">11 Desember 2026</time><span aria-hidden="true">·</span><span>Edukasi Syariah</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Sama-Sama Dapat Dana, Tapi Beda Prinsip! Kenali Pembiayaan Syariah dan Pinjaman Berbunga</h3><p>Akad, sumber keuntungan, dan pembagian risikonya berbeda. Kenali sebelum mengajukan.</p></div>
             </a>
             <a class="article-item js-reveal-right article-page-link" href="artikel/modal-usaha-luwuk-pembiayaan-syariah.html" aria-label="Baca artikel Butuh Modal Usaha di Luwuk? Kenali Pembiayaan Syariah BMT Al-Muhajirin">
               <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Ilustrasi poster Butuh Modal Usaha di Luwuk: dua calon anggota berbincang dengan petugas di depan kantor BMT Al-Muhajirin berlatar pesisir dan perbukitan" src="images/pustaka-foto/gemini-generated-image-pmu9ttpmu9ttpmu9.webp" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-09">9 Desember 2026</time><span aria-hidden="true">·</span><span>Permodalan Usaha · Luwuk</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Butuh Modal Usaha di Luwuk? Kenali Pembiayaan Syariah BMT Al-Muhajirin</h3></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-09">9 Desember 2026</time><span aria-hidden="true">·</span><span>Permodalan Usaha · Luwuk</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Butuh Modal Usaha di Luwuk? Kenali Pembiayaan Syariah BMT Al-Muhajirin</h3><p>Hitung kebutuhan modal dan kenali akad yang sesuai sebelum berkonsultasi.</p></div>
             </a>
             <a class="article-item js-reveal-right article-page-link" href="artikel/pembiayaan-syariah-toili-mengenal-akad.html" aria-label="Baca artikel Pembiayaan Syariah di Toili: Mengenal Akad Sebelum Mengajukan">
               <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Peserta duduk mengelilingi meja di ruangan berspanduk Pendidikan Anggota BMT Al-Muhajirin" src="images/pustaka-foto/whatsapp-image-2026-12-03-at-15-11-20.webp" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-08">8 Desember 2026</time><span aria-hidden="true">·</span><span>Akad Syariah · Toili</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Pembiayaan Syariah di Toili: Mengenal Akad Sebelum Mengajukan</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/modal-usaha-pembiayaan-syariah-toili-bunta-luwuk.html" aria-label="Baca artikel Butuh Modal Usaha di Toili, Bunta, atau Luwuk? Kenali Pembiayaan Syariah">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Dokumentasi kegiatan pelayanan dan pendampingan BMT Al-Muhajirin" src="https://bmtalmuhajirin.co.id/images/pustaka-foto/unnamed-12.webp" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-05">5 Desember 2026</time><span aria-hidden="true">·</span><span>Permodalan Lokal</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Butuh Modal Usaha di Toili, Bunta, atau Luwuk? Kenali Pembiayaan Syariah</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/kredit-motor-syariah-bunta.html" aria-label="Baca artikel Kredit Motor Syariah di Bunta: Pahami DP, Angsuran, dan Akad Pembiayaan">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Sepeda motor untuk mobilitas masyarakat" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-05">5 Desember 2026</time><span aria-hidden="true">·</span><span>Pembiayaan Kendaraan · Bunta</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Kredit Motor Syariah di Bunta: Pahami DP, Angsuran, dan Akad Pembiayaan</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/alur-pengajuan-pembiayaan-bmt.html" aria-label="Baca panduan Alur Pengajuan Pembiayaan di BMT Al-Muhajirin">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Dokumentasi BMT Al-Muhajirin untuk panduan pengajuan pembiayaan" src="https://bmtalmuhajirin.co.id/images/pustaka-foto/unnamed-12.webp" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Panduan Anggota</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Bagaimana Alur Pengajuan Pembiayaan di BMT Al-Muhajirin?</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/pembiayaan-syariah-dan-utang-berbunga.html" aria-label="Baca artikel Memahami Perbedaan Pembiayaan Syariah dan Utang Berbunga">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Ilustrasi informasi dan dokumen pembiayaan syariah" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Edukasi Syariah</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Memahami Perbedaan Pembiayaan Syariah dan Utang Berbunga</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/memisahkan-kas-keluarga-dan-modal-usaha.html" aria-label="Baca artikel Cara Sederhana Memisahkan Kas Keluarga dan Modal Usaha Harian">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Ilustrasi pengelolaan keuangan usaha" src="https://cdn1.katadata.co.id/media/images/thumb/2020/02/14/2020_02_14-14_06_04_0672f3592f621e6ac319e91273d84c88_960x640_thumb.jpg" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Pengelolaan Usaha</span></span></div><h3>Cara Sederhana Memisahkan Kas Keluarga dan Modal Usaha Harian</h3></div>
-            </a>
-            <a class="article-item js-reveal-right article-page-link" href="artikel/peran-koperasi-syariah-untuk-ekonomi-warga.html" aria-label="Baca artikel Peran Koperasi Syariah dalam Menguatkan Ketahanan Ekonomi Warga">
-              <div class="article-item__thumb js-clip-reveal"><img width="240" height="180" loading="lazy" alt="Ilustrasi kegiatan komunitas dan pemberdayaan ekonomi warga" src="https://cdn.digitaldesa.com/uploads/profil/61.04.04.2006/berita/afaef0e4883db07aa45b52a01b717065.png" /></div>
-              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Ekonomi Umat</span></span></div><h3>Peran Koperasi Syariah dalam Menguatkan Ketahanan Ekonomi Warga</h3></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-08">8 Desember 2026</time><span aria-hidden="true">·</span><span>Akad Syariah · Toili</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Pembiayaan Syariah di Toili: Mengenal Akad Sebelum Mengajukan</h3><p>Kenali akad yang sesuai kebutuhan sebelum mengajukan pembiayaan di Toili.</p></div>
             </a>
           </div>
+          </div>
         </div>
+
+        <details class="articles-more">
+          <summary class="btn btn--primary btn--md"><span class="articles-more__open">Lihat Artikel Lainnya</span><span class="articles-more__close">Sembunyikan Artikel</span></summary>
+          <div class="articles-more__grid">
+            <a class="article-item article-page-link" href="artikel/modal-usaha-pembiayaan-syariah-toili-bunta-luwuk.html" aria-label="Baca artikel Butuh Modal Usaha di Toili, Bunta, atau Luwuk? Kenali Pembiayaan Syariah">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Dokumentasi kegiatan pelayanan dan pendampingan BMT Al-Muhajirin" src="https://bmtalmuhajirin.co.id/images/pustaka-foto/unnamed-12.webp" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-05">5 Desember 2026</time><span aria-hidden="true">·</span><span>Permodalan Lokal</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Butuh Modal Usaha di Toili, Bunta, atau Luwuk? Kenali Pembiayaan Syariah</h3><p>Prinsip pembiayaan syariah, akad, persiapan pengajuan, dan lokasi layanan.</p></div>
+            </a>
+            <a class="article-item article-page-link" href="artikel/kredit-motor-syariah-bunta.html" aria-label="Baca artikel Kredit Motor Syariah di Bunta: Pahami DP, Angsuran, dan Akad Pembiayaan">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Sepeda motor untuk mobilitas masyarakat" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&amp;fit=crop&amp;w=1600&amp;q=88" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-12-05">5 Desember 2026</time><span aria-hidden="true">·</span><span>Pembiayaan Kendaraan · Bunta</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Kredit Motor Syariah di Bunta: Pahami DP, Angsuran, dan Akad Pembiayaan</h3><p>Pelajari uang muka, simulasi angsuran, margin, dan akad murabahah.</p></div>
+            </a>
+            <a class="article-item article-page-link" href="artikel/alur-pengajuan-pembiayaan-bmt.html" aria-label="Baca panduan Alur Pengajuan Pembiayaan di BMT Al-Muhajirin">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Dokumentasi BMT Al-Muhajirin untuk panduan pengajuan pembiayaan" src="https://bmtalmuhajirin.co.id/images/pustaka-foto/unnamed-12.webp" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Panduan Anggota</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Bagaimana Alur Pengajuan Pembiayaan di BMT Al-Muhajirin?</h3><p>Mulai dari konsultasi, survei, dan akad hingga pelunasan.</p></div>
+            </a>
+            <a class="article-item article-page-link" href="artikel/pembiayaan-syariah-dan-utang-berbunga.html" aria-label="Baca artikel Memahami Perbedaan Pembiayaan Syariah dan Utang Berbunga">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Ilustrasi informasi dan dokumen pembiayaan syariah" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Edukasi Syariah</span></span><svg class="card-corner-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></div><h3>Memahami Perbedaan Pembiayaan Syariah dan Utang Berbunga</h3><p>Pahami akad-akad syariah dan hal yang perlu diperiksa sebelum sepakat.</p></div>
+            </a>
+            <a class="article-item article-page-link" href="artikel/memisahkan-kas-keluarga-dan-modal-usaha.html" aria-label="Baca artikel Cara Sederhana Memisahkan Kas Keluarga dan Modal Usaha Harian">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Ilustrasi pengelolaan keuangan usaha" src="https://cdn1.katadata.co.id/media/images/thumb/2020/02/14/2020_02_14-14_06_04_0672f3592f621e6ac319e91273d84c88_960x640_thumb.jpg" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Pengelolaan Usaha</span></span></div><h3>Cara Sederhana Memisahkan Kas Keluarga dan Modal Usaha Harian</h3><p>Catat pemasukan dan pengeluaran agar modal dagang tetap terjaga.</p></div>
+            </a>
+            <a class="article-item article-page-link" href="artikel/peran-koperasi-syariah-untuk-ekonomi-warga.html" aria-label="Baca artikel Peran Koperasi Syariah dalam Menguatkan Ketahanan Ekonomi Warga">
+              <div class="article-item__thumb"><img width="240" height="180" loading="lazy" alt="Ilustrasi kegiatan komunitas dan pemberdayaan ekonomi warga" src="https://cdn.digitaldesa.com/uploads/profil/61.04.04.2006/berita/afaef0e4883db07aa45b52a01b717065.png" /></div>
+              <div><div class="article-meta"><span class="article-meta__text"><time datetime="2026-11-30">30 November 2026</time><span aria-hidden="true">·</span><span>Ekonomi Umat</span></span></div><h3>Peran Koperasi Syariah dalam Menguatkan Ketahanan Ekonomi Warga</h3><p>Simpanan anggota, pembiayaan produktif, dan kepedulian sosial.</p></div>
+            </a>
+          </div>
+        </details>
       </div>
     </section>
 
