@@ -95,7 +95,7 @@ def main():
         gambar = x['image']
         # isi "body" boleh memuat HTML sederhana (mis. <strong>)
         # judul bagian (<h2>/<h3>) tidak dibungkus <p>
-        isi = ''.join(p if p.startswith(('<h2>', '<h3>')) else f'<p>{p}</p>' for p in x['body'])
+        isi = ''.join(p if p.startswith(('<h2>', '<h3>', '<div')) else f'<p>{p}</p>' for p in x['body'])
         isi += ''.join(f'<figure><img src="{e(relatif(g["src"]))}" alt="{e(g["caption"])}" loading="lazy"><figcaption>{e(g["caption"])}</figcaption></figure>'
                        for g in x.get('gallery', []))
         ringkas = html.unescape(re.sub(r'<[^>]+>', '', x['body'][0]))
