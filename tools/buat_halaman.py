@@ -63,6 +63,37 @@ def perbarui_beranda(semua):
     berkas.write_bytes(isi.encode('utf-8'))
     print('index.html')
 
+KATEGORI_BAITUL_MAAL = ('Baitul Maal & Sosial', 'Sosial Umat')
+
+def perbarui_baitul_maal(semua):
+    """Berita utama, daftar berita, dan slider foto di baitul-maal.html (hanya berita Baitul Maal)."""
+    pilihan = sorted((x for x in semua if x['jenis'] == 'berita'
+                      and (x['category'] in KATEGORI_BAITUL_MAAL or x.get('baitulMaal'))),
+                     key=lambda x: x.get('terbit', ''), reverse=True)
+    if not pilihan:
+        return
+    u = pilihan[0]
+    utama = (f'          <a class="bm-lead" href="berita/{u["slug"]}.html">\n'
+             f'            <img width="800" height="500" alt="{e(u["alt"])}" src="{e(u["image"])}" />\n'
+             f'            <div class="bm-lead__body"><div class="bm-meta">{keterangan(u)}</div><h2>{e(u["title"])}</h2></div>\n'
+             f'          </a>\n')
+    daftar = ''.join(
+        f'            <li><a href="berita/{x["slug"]}.html"><img width="96" height="72" loading="lazy" alt="" src="{e(x["image"])}" />'
+        f'<span><small class="bm-meta">{keterangan(x)}</small><strong>{e(x.get("judulSingkat") or x["title"])}</strong></span></a></li>\n'
+        for x in pilihan[1:7])
+    slide = ''.join(
+        f'              <a class="bm-slide" href="berita/{x["slug"]}.html"><img loading="lazy" width="600" height="600" alt="{e(x["alt"])}" src="{e(x["image"])}" />'
+        f'<span>{e(x.get("judulSingkat") or x["title"])}</span></a>\n'
+        for x in pilihan[:5])
+    berkas = ROOT / 'baitul-maal.html'
+    isi = berkas.read_bytes().decode('utf-8')
+    for nama, blok in (('BM-UTAMA', utama), ('BM-DAFTAR', daftar), ('BM-SLIDER', slide)):
+        pola = f'(<!-- {nama}:MULAI -->\\r?\\n).*?([ \\t]*<!-- {nama}:SELESAI -->)'
+        isi, n = re.subn(pola, lambda m: m[1] + blok + m[2], isi, flags=re.S)
+        assert n == 1, f'penanda {nama} tidak ditemukan di baitul-maal.html'
+    berkas.write_bytes(isi.encode('utf-8'))
+    print('baitul-maal.html')
+
 def buat_sitemap(semua):
     """Menulis sitemap.xml: semua halaman di akar, artikel/, dan berita/ yang tidak ber-noindex."""
     terbit = {f'{x["jenis"]}/{x["slug"]}.html': x['terbit'] for x in semua if x.get('terbit')}
@@ -117,6 +148,7 @@ def main():
         tujuan.write_text(halaman, encoding='utf-8')
         print(tujuan.relative_to(ROOT))
     perbarui_beranda(semua)
+    perbarui_baitul_maal(semua)
     buat_sitemap(semua)
 
 if __name__ == '__main__':

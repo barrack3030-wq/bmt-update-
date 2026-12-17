@@ -6,4 +6,4 @@
 - `detail-berita.html` hanya mengalihkan link lama; tidak perlu ditambah untuk tulisan baru.
 - Isi `terbit` (YYYY-MM-DD) pada tulisan baru: Beranda otomatis menampilkan 3 berita dan 3 artikel terbaru. Opsional: `judulSingkat`, `ringkasan` untuk kartu.
 - Jangan menyunting isi di antara penanda `...-TERBARU` pada `index.html`.
-
+- `baitul-maal.html` otomatis menampilkan berita berkategori `Baitul Maal & Sosial` atau `Sosial Umat`, atau yang diberi `"baitulMaal": true`. Jangan menyunting isi di antara penanda `BM-...`.
