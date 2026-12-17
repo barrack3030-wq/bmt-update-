@@ -2575,7 +2575,15 @@
     .bm-head div{display:flex;gap:6px}
     .bm-head button{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;background:var(--green-soft);color:var(--charcoal);cursor:pointer;font-size:.7rem}
     .bm-head button:disabled{opacity:.35;cursor:default}
-    .bm-list{overflow-y:auto;scrollbar-width:thin;max-height:292px}
+    .bm-list{overflow-y:auto;scrollbar-width:none;max-height:292px}
+    .bm-list::-webkit-scrollbar{display:none}
+    @media(min-width:861px){
+      .bm-panel[aria-labelledby="bmLain"]{display:flex;flex-direction:column;height:0;min-height:100%}
+      .bm-list{display:flex;flex-direction:column;flex:1;min-height:0;max-height:none}
+      .bm-list li{flex:1 0 auto;display:flex;align-items:center}
+      .bm-list a{width:100%}
+      .bm-list img{width:128px;height:96px}
+    }
   </style>
 </head>
 <body>
@@ -3718,7 +3726,7 @@
     (function(){var l=document.getElementById('bmList'),b=document.querySelectorAll('[data-gulir]');if(!l)return;
       function cek(){b[0].disabled=l.scrollTop<=0;b[1].disabled=l.scrollTop+l.clientHeight>=l.scrollHeight-1}
       b.forEach(function(x){x.addEventListener('click',function(){l.scrollBy({top:+x.dataset.gulir*l.clientHeight*.8,behavior:'smooth'})})});
-      l.addEventListener('scroll',cek);window.addEventListener('resize',cek);window.addEventListener('load',cek);cek();
+      l.addEventListener('scroll',cek);window.addEventListener('resize',cek);window.addEventListener('load',cek);cek();if(window.ResizeObserver)new ResizeObserver(cek).observe(l);
     })();
   </script>
 </body>
