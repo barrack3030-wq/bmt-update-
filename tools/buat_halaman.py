@@ -80,7 +80,7 @@ def perbarui_baitul_maal(semua):
     daftar = ''.join(
         f'            <li><a href="berita/{x["slug"]}.html"><img width="96" height="72" loading="lazy" alt="" src="{e(x["image"])}" />'
         f'<span><small class="bm-meta">{keterangan(x)}</small><strong>{e(x.get("judulSingkat") or x["title"])}</strong></span></a></li>\n'
-        for x in pilihan[1:7])
+        for x in pilihan[1:])
     slide = ''.join(
         f'              <a class="bm-slide" href="berita/{x["slug"]}.html"><img loading="lazy" width="600" height="600" alt="{e(x["alt"])}" src="{e(x["image"])}" />'
         f'<span>{e(x.get("judulSingkat") or x["title"])}</span></a>\n'
