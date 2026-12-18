@@ -1183,3 +1183,10 @@ main#main-content > section:not(.hero):not(.why-sec):not(.page-hero):not(.emeral
     padding: 22px;
   }
 }
+
+/* Kolom yang bisa digulir: roda mouse/sentuhan hanya menggulir kolom itu,
+   tidak merambat ke halaman saat ujung kolom tercapai. */
+.board-scroll,
+.bm-list,
+.mobile-drawer__panel,
+.modal-dialog { overscroll-behavior: contain; }
