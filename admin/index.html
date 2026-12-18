@@ -51,40 +51,9 @@ progress{width:100%;margin-top:10px;accent-color:var(--green)}
 <body>
 <header><div class="wrap">
   <h1>Admin BMT</h1>
-  <p>Pilih banyak foto, kompres otomatis, lalu salin semua linknya. · <a href="#followup">Rekap Follow Up</a> · <a href="cms.html">CMS lama</a></p>
+  <p>Pilih banyak foto, kompres otomatis, lalu salin semua linknya. · <a href="cms.html">CMS lama</a></p>
 </div></header>
 <main class="wrap">
-  <section id="followup">
-    <h2>Rekap Follow Up Anggota</h2>
-    <form id="fu-form" autocomplete="off">
-      <div class="cols">
-        <label>Tanggal rekap<input id="fu-date" type="date"></label>
-        <label>Nama<input id="fu-name" type="text" required></label>
-        <label>Nomor HP<input id="fu-phone" type="tel" inputmode="tel" required placeholder="08…"></label>
-      </div>
-      <div class="cols">
-        <label>Alamat<input id="fu-address" type="text" required></label>
-        <label>Pilihan pembiayaan<select id="fu-type"><option>Modal Usaha</option><option>Pembelian Barang</option><option>Custom</option></select></label>
-        <label id="fu-custom-wrap" hidden>Keterangan custom<input id="fu-custom" type="text" placeholder="mis. renovasi rumah"></label>
-      </div>
-      <div class="row">
-        <button id="fu-save" type="submit">Simpan</button>
-        <button id="fu-cancel" class="secondary" type="button" hidden>Batal ubah</button>
-      </div>
-    </form>
-    <p class="status" id="fu-status" role="status" aria-live="polite"></p>
-    <p class="note" id="fu-count"></p>
-    <ul class="list" id="fu-list"></ul>
-    <label style="margin-top:12px">Teks untuk WhatsApp<textarea id="fu-output" readonly style="white-space:pre-wrap"></textarea></label>
-    <div class="row">
-      <button id="fu-copy" type="button">Salin teks</button>
-      <button id="fu-wa" type="button">Kirim ke WA</button>
-      <button id="fu-download" class="secondary" type="button">Unduh .txt</button>
-      <button id="fu-clear" class="secondary" type="button">Hapus data tanggal ini</button>
-    </div>
-    <p class="note">Data tersimpan hanya di browser perangkat ini, tidak diunggah ke situs atau GitHub. Menghapus data browser ikut menghapus rekap.</p>
-  </section>
-
   <section>
     <h2>1. Token GitHub</h2>
     <label>Token akses<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
@@ -132,6 +101,5 @@ progress{width:100%;margin-top:10px;accent-color:var(--green)}
   </section>
 </main>
 <script src="uploader.js"></script>
-<script src="followup.js"></script>
 </body>
 </html>
